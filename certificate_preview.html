@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Preview - Merito</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fmerito7258back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background min-h-screen">
+    <!-- Header Navigation -->
+    <header class="bg-surface shadow-custom-sm border-b border-secondary-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <svg class="h-8 w-8 text-primary" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L3 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-13-5z"/>
+                            <path d="M14 16l-2-2-1.41 1.41L14 18.83l6-6L18.59 11.41 14 16z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-semibold text-text-primary">Merito</h1>
+                        <p class="text-xs text-text-secondary">Event Management Platform</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="admin_dashboard.html" class="text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                    </a>
+                    <a href="event_management.html" class="text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-calendar-alt mr-2"></i>Events
+                    </a>
+                    <a href="certificate_generator.html" class="text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-certificate mr-2"></i>Certificates
+                    </a>
+                    <a href="certificate_preview.html" class="text-primary font-medium transition-fast">
+                        <i class="fas fa-eye mr-2"></i>Preview
+                    </a>
+                </nav>
+
+                <!-- User Profile & Actions -->
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <button type="button" class="text-text-secondary hover:text-primary transition-fast" onclick="toggleNotifications()">
+                            <i class="fas fa-bell text-lg"></i>
+                            <span class="absolute -top-1 -right-1 bg-error text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1606287b7-1762248867111.png" 
+                             alt="Admin profile picture" 
+                             class="h-8 w-8 rounded-full object-cover"
+                             onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                        <span class="text-sm font-medium text-text-primary">Dr. Sarah Johnson</span>
+                        <button type="button" class="text-text-secondary hover:text-primary transition-fast" onclick="toggleUserMenu()">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button type="button" class="text-text-secondary hover:text-primary transition-fast" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4">
+                <div class="space-y-2">
+                    <a href="admin_dashboard.html" class="block px-3 py-2 text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                    </a>
+                    <a href="event_management.html" class="block px-3 py-2 text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-calendar-alt mr-2"></i>Events
+                    </a>
+                    <a href="certificate_generator.html" class="block px-3 py-2 text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-certificate mr-2"></i>Certificates
+                    </a>
+                    <a href="certificate_preview.html" class="block px-3 py-2 text-primary font-medium transition-fast">
+                        <i class="fas fa-eye mr-2"></i>Preview
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+        <!-- Header Section -->
+        <div class="bg-surface shadow-custom-sm border-b border-secondary-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                    <div>
+                        <h2 class="text-3xl font-bold text-text-primary mb-2">Certificate Preview</h2>
+                        <p class="text-text-secondary">Review and validate generated certificates with interactive coordinate mapping</p>
+                    </div>
+                    <div class="mt-4 lg:mt-0 flex flex-wrap gap-3">
+                        <button onclick="previousCertificate()" class="btn-secondary">
+                            <i class="fas fa-chevron-left mr-2"></i>Previous
+                        </button>
+                        <button onclick="nextCertificate()" class="btn-secondary">
+                            <i class="fas fa-chevron-right mr-2"></i>Next
+                        </button>
+                        <button onclick="toggleCoordinateMapping()" class="btn-accent">
+                            <i class="fas fa-crosshairs mr-2"></i>Toggle Coordinates
+                        </button>
+                        <button onclick="exportToPDF()" class="btn-primary">
+                            <i class="fas fa-download mr-2"></i>Export PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preview Workspace -->
+        <div class="max-w-full mx-auto p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Certificate Preview Area -->
+            <div class="lg:col-span-8 bg-surface rounded-lg shadow-custom-md border border-secondary-200 overflow-hidden">
+                <div class="p-4 border-b border-secondary-200 flex justify-between items-center">
+                    <div>
+                        <h3 class="text-lg font-semibold text-text-primary">Certificate Preview</h3>
+                        <p class="text-sm text-text-secondary">AI Workshop 2025 - Certificate #001 of 156</p>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-sm text-text-secondary">Zoom:</span>
+                            <button onclick="zoomOut()" class="p-2 text-text-secondary hover:text-primary transition-fast">
+                                <i class="fas fa-search-minus"></i>
+                            </button>
+                            <span class="text-sm text-text-primary font-medium" id="zoomLevel">100%</span>
+                            <button onclick="zoomIn()" class="p-2 text-text-secondary hover:text-primary transition-fast">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                        <div class="w-px h-6 bg-secondary-200"></div>
+                        <button onclick="toggleFullscreen()" class="p-2 text-text-secondary hover:text-primary transition-fast" title="Toggle Fullscreen">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Preview Container -->
+                <div class="relative bg-secondary-50 flex items-center justify-center overflow-auto" style="height: calc(100vh - 280px);">
+                    <div id="certificatePreview" class="relative bg-white shadow-custom-lg cursor-grab" style="width: 850px; height: 600px; transform: scale(0.9);" onmousedown="startPan(event)">
+                        <!-- Certificate Content -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-primary-50 to-primary-100 border-4 border-primary-200">
+                            
+                            <!-- Institution Logo -->
+                            <div class="absolute top-8 left-8 w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-md" 
+                                 data-field="logo" 
+                                 data-coords="32,32" 
+                                 onclick="selectField('logo')">
+                                <i class="fas fa-university text-primary text-2xl"></i>
+                                <div class="coordinate-marker" data-x="32" data-y="32"></div>
+                            </div>
+
+                            <!-- Certificate Title -->
+                            <div class="absolute top-24 left-1/2 transform -translate-x-1/2 text-center" 
+                                 data-field="title" 
+                                 data-coords="425,96" 
+                                 onclick="selectField('title')">
+                                <h1 class="text-4xl font-bold text-text-primary" style="font-family: serif;">Certificate of Achievement</h1>
+                                <div class="coordinate-marker" data-x="425" data-y="96"></div>
+                            </div>
+
+                            <!-- Subtitle -->
+                            <div class="absolute top-40 left-1/2 transform -translate-x-1/2 text-center" 
+                                 data-field="subtitle" 
+                                 data-coords="425,160" 
+                                 onclick="selectField('subtitle')">
+                                <p class="text-lg text-text-secondary">This certificate is presented to</p>
+                                <div class="coordinate-marker" data-x="425" data-y="160"></div>
+                            </div>
+
+                            <!-- Recipient Name -->
+                            <div class="absolute top-48 left-1/2 transform -translate-x-1/2 text-center" 
+                                 data-field="recipient_name" 
+                                 data-coords="425,192" 
+                                 onclick="selectField('recipient_name')">
+                                <h2 class="text-5xl font-bold text-primary border-b-2 border-primary pb-2" style="font-family: cursive;">Sarah Michelle Johnson</h2>
+                                <div class="coordinate-marker" data-x="425" data-y="192"></div>
+                            </div>
+
+                            <!-- Achievement Description -->
+                            <div class="absolute top-72 left-1/2 transform -translate-x-1/2 text-center max-w-2xl" 
+                                 data-field="achievement" 
+                                 data-coords="425,288" 
+                                 onclick="selectField('achievement')">
+                                <p class="text-xl text-text-primary">for successfully completing the</p>
+                                <h3 class="text-3xl font-semibold text-accent mt-3 mb-3">Artificial Intelligence Workshop 2025</h3>
+                                <p class="text-lg text-text-secondary">with distinction and demonstrated excellence in machine learning concepts</p>
+                                <div class="coordinate-marker" data-x="425" data-y="288"></div>
+                            </div>
+
+                            <!-- Date -->
+                            <div class="absolute bottom-20 left-16 text-center" 
+                                 data-field="date" 
+                                 data-coords="64,480" 
+                                 onclick="selectField('date')">
+                                <div class="border-b border-text-secondary w-40 mb-2"></div>
+                                <p class="text-sm text-text-secondary">Date</p>
+                                <p class="text-lg text-text-primary font-medium">November 12, 2025</p>
+                                <div class="coordinate-marker" data-x="64" data-y="480"></div>
+                            </div>
+
+                            <!-- Signature -->
+                            <div class="absolute bottom-20 right-16 text-center" 
+                                 data-field="signature" 
+                                 data-coords="720,480" 
+                                 onclick="selectField('signature')">
+                                <div class="border-b border-text-secondary w-40 mb-2"></div>
+                                <p class="text-sm text-text-secondary">Director's Signature</p>
+                                <p class="text-lg text-text-primary font-medium">Dr. Sarah Johnson</p>
+                                <div class="coordinate-marker" data-x="720" data-y="480"></div>
+                            </div>
+
+                            <!-- Certificate ID -->
+                            <div class="absolute bottom-4 right-4 text-xs text-text-secondary" 
+                                 data-field="certificate_id" 
+                                 data-coords="800,576" 
+                                 onclick="selectField('certificate_id')">
+                                Certificate ID: AI-WS-2025-001
+                                <div class="coordinate-marker" data-x="800" data-y="576"></div>
+                            </div>
+
+                            <!-- Decorative Elements -->
+                            <div class="absolute top-6 right-6 w-8 h-8 rounded-full bg-warning opacity-30"></div>
+                            <div class="absolute bottom-6 left-6 w-6 h-6 rounded-full bg-success opacity-30"></div>
+                            
+                            <!-- QR Code Placeholder -->
+                            <div class="absolute bottom-12 left-1/2 transform -translate-x-1/2 w-16 h-16 border-2 border-text-secondary border-dashed flex items-center justify-center" 
+                                 data-field="qr_code" 
+                                 data-coords="425,520" 
+                                 onclick="selectField('qr_code')">
+                                <i class="fas fa-qrcode text-text-secondary"></i>
+                                <div class="coordinate-marker" data-x="425" data-y="520"></div>
+                            </div>
+                        </div>
+
+                        <!-- Coordinate Overlay -->
+                        <div id="coordinateOverlay" class="absolute inset-0 pointer-events-none opacity-0 transition-opacity duration-300">
+                            <!-- Grid lines -->
+                            <div class="absolute inset-0" style="background-image: linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px); background-size: 50px 50px;"></div>
+                            
+                            <!-- Measurement guides -->
+                            <div class="absolute top-0 left-0 w-full h-full">
+                                <!-- Horizontal ruler -->
+                                <div class="absolute top-0 left-0 w-full h-6 bg-white bg-opacity-90 border-b border-primary flex items-center text-xs text-primary font-mono">
+                                    <div class="ml-2">0</div>
+                                    <div class="ml-12">100</div>
+                                    <div class="ml-12">200</div>
+                                    <div class="ml-12">300</div>
+                                    <div class="ml-12">400</div>
+                                    <div class="ml-12">500</div>
+                                    <div class="ml-12">600</div>
+                                    <div class="ml-12">700</div>
+                                    <div class="ml-12">800</div>
+                                </div>
+                                
+                                <!-- Vertical ruler -->
+                                <div class="absolute top-0 left-0 w-6 h-full bg-white bg-opacity-90 border-r border-primary flex flex-col items-center text-xs text-primary font-mono">
+                                    <div class="mt-2">0</div>
+                                    <div class="mt-8">100</div>
+                                    <div class="mt-8">200</div>
+                                    <div class="mt-8">300</div>
+                                    <div class="mt-8">400</div>
+                                    <div class="mt-8">500</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Field Selection Highlight -->
+                        <div id="fieldHighlight" class="absolute border-2 border-primary bg-primary bg-opacity-10 pointer-events-none opacity-0 transition-all duration-200"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data and Controls Panel -->
+            <div class="lg:col-span-4 space-y-6">
+                <!-- Certificate Data Panel -->
+                <div class="bg-surface rounded-lg shadow-custom-md border border-secondary-200">
+                    <div class="p-4 border-b border-secondary-200">
+                        <h3 class="text-lg font-semibold text-text-primary">Certificate Data</h3>
+                        <p class="text-sm text-text-secondary">Review and adjust certificate information</p>
+                    </div>
+                    
+                    <div class="p-4 space-y-4 max-h-80 overflow-y-auto">
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-1">Recipient Name</label>
+                                <input type="text" value="Sarah Michelle Johnson" class="w-full p-2 border border-secondary-200 rounded-lg text-sm" onchange="updatePreviewData('recipient_name', this.value)">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-1">Event Title</label>
+                                <input type="text" value="Artificial Intelligence Workshop 2025" class="w-full p-2 border border-secondary-200 rounded-lg text-sm" onchange="updatePreviewData('achievement', this.value)">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-1">Date</label>
+                                <input type="date" value="2025-11-12" class="w-full p-2 border border-secondary-200 rounded-lg text-sm" onchange="updatePreviewData('date', this.value)">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-1">Signature Name</label>
+                                <input type="text" value="Dr. Sarah Johnson" class="w-full p-2 border border-secondary-200 rounded-lg text-sm" onchange="updatePreviewData('signature', this.value)">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-1">Certificate ID</label>
+                                <input type="text" value="AI-WS-2025-001" class="w-full p-2 border border-secondary-200 rounded-lg text-sm" onchange="updatePreviewData('certificate_id', this.value)">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coordinate Information Panel -->
+                <div class="bg-surface rounded-lg shadow-custom-md border border-secondary-200">
+                    <div class="p-4 border-b border-secondary-200">
+                        <h3 class="text-lg font-semibold text-text-primary">Field Coordinates</h3>
+                        <p class="text-sm text-text-secondary">Pixel-perfect positioning information</p>
+                    </div>
+                    
+                    <div class="p-4">
+                        <div id="coordinateInfo" class="text-center text-text-secondary py-4">
+                            <i class="fas fa-crosshairs text-2xl mb-2"></i>
+                            <p class="text-sm">Click on any field to view coordinates</p>
+                        </div>
+                        
+                        <div id="selectedFieldInfo" class="space-y-3 hidden">
+                            <div class="bg-primary-50 rounded-lg p-3">
+                                <h4 class="font-semibold text-primary mb-2" id="selectedFieldName">Field Name</h4>
+                                <div class="grid grid-cols-2 gap-3 text-sm">
+                                    <div>
+                                        <span class="text-text-secondary">X Position:</span>
+                                        <div class="font-mono text-text-primary" id="fieldX">0</div>
+                                    </div>
+                                    <div>
+                                        <span class="text-text-secondary">Y Position:</span>
+                                        <div class="font-mono text-text-primary" id="fieldY">0</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-2">
+                                <label class="block text-sm font-medium text-text-primary">Adjust Position</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <input type="number" placeholder="X" class="p-2 border border-secondary-200 rounded text-sm" id="adjustX" onchange="adjustFieldPosition()">
+                                    <input type="number" placeholder="Y" class="p-2 border border-secondary-200 rounded text-sm" id="adjustY" onchange="adjustFieldPosition()">
+                                </div>
+                                <button onclick="applyCoordinateAdjustment()" class="w-full btn-primary text-sm mt-2">
+                                    Apply Changes
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quality Assurance Panel -->
+                <div class="bg-surface rounded-lg shadow-custom-md border border-secondary-200">
+                    <div class="p-4 border-b border-secondary-200">
+                        <h3 class="text-lg font-semibold text-text-primary">Quality Assurance</h3>
+                        <p class="text-sm text-text-secondary">Validation and error detection</p>
+                    </div>
+                    
+                    <div class="p-4 space-y-3">
+                        <div class="flex items-center justify-between p-3 bg-success-50 rounded-lg">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-success mr-2"></i>
+                                <span class="text-sm text-success font-medium">All Fields Mapped</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-success-50 rounded-lg">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-success mr-2"></i>
+                                <span class="text-sm text-success font-medium">Data Validation Passed</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-warning-50 rounded-lg">
+                            <div class="flex items-center">
+                                <i class="fas fa-exclamation-triangle text-warning mr-2"></i>
+                                <span class="text-sm text-warning font-medium">Print Resolution: 150 DPI</span>
+                            </div>
+                            <button class="text-xs text-warning hover:text-warning-700">Optimize</button>
+                        </div>
+                        
+                        <!-- Batch Navigation -->
+                        <div class="mt-4 pt-4 border-t border-secondary-200">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-sm font-medium text-text-primary">Batch Progress</span>
+                                <span class="text-sm text-text-secondary">1 of 156</span>
+                            </div>
+                            <div class="w-full bg-secondary-200 rounded-full h-2">
+                                <div class="bg-primary h-2 rounded-full" style="width: 0.6%;"></div>
+                            </div>
+                            <div class="flex justify-between mt-3">
+                                <button onclick="previousCertificate()" class="btn-secondary text-sm flex-1 mr-2">Previous</button>
+                                <button onclick="nextCertificate()" class="btn-secondary text-sm flex-1 ml-2">Next</button>
+                            </div>
+                        </div>
+
+                        <!-- Export Options -->
+                        <div class="mt-4 pt-4 border-t border-secondary-200 space-y-2">
+                            <button onclick="exportSingle()" class="w-full btn-primary text-sm">
+                                <i class="fas fa-download mr-2"></i>Export This Certificate
+                            </button>
+                            <button onclick="exportBatch()" class="w-full btn-accent text-sm">
+                                <i class="fas fa-download mr-2"></i>Export All (156)
+                            </button>
+                            <button onclick="printPreview()" class="w-full btn-secondary text-sm">
+                                <i class="fas fa-print mr-2"></i>Print Preview
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface border-t border-secondary-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="text-center text-text-secondary text-sm">
+                <p>&copy; 2025 Merito. All Rights Reserved.</p>
+                <div class="mt-2 space-x-4">
+                    <a href="javascript:void(0)" class="hover:text-primary transition-fast">Privacy Policy</a>
+                    <a href="javascript:void(0)" class="hover:text-primary transition-fast">Terms of Service</a>
+                    <a href="javascript:void(0)" class="hover:text-primary transition-fast">Support</a>
+                    <a href="user_login.html" class="hover:text-primary transition-fast">Logout</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        .coordinate-marker {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #3b82f6;
+            border: 2px solid white;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .coordinate-marker.visible {
+            opacity: 1;
+        }
+
+        #certificatePreview:active {
+            cursor: grabbing;
+        }
+
+        [data-field]:hover {
+            background-color: rgba(59, 130, 246, 0.1);
+            cursor: pointer;
+        }
+
+        [data-field].selected {
+            background-color: rgba(59, 130, 246, 0.15);
+            outline: 2px solid #3b82f6;
+            outline-offset: 2px;
+        }
+    </style>
+
+    <script>
+        let currentZoom = 0.9;
+        let selectedField = null;
+        let certificateIndex = 1;
+        let totalCertificates = 156;
+        let coordinatesVisible = false;
+        let isPanning = false;
+        let panStart = { x: 0, y: 0 };
+
+        // Field selection
+        function selectField(fieldName) {
+            // Remove previous selection
+            document.querySelectorAll('[data-field]').forEach(field => {
+                field.classList.remove('selected');
+            });
+            
+            // Select new field
+            const field = document.querySelector(`[data-field="${fieldName}"]`);
+            if (field) {
+                field.classList.add('selected');
+                selectedField = fieldName;
+                
+                // Get coordinates
+                const coords = field.getAttribute('data-coords').split(',');
+                const x = parseInt(coords[0]);
+                const y = parseInt(coords[1]);
+                
+                // Update coordinate info panel
+                showCoordinateInfo(fieldName, x, y);
+                
+                // Highlight field
+                highlightField(field);
+            }
+        }
+
+        function showCoordinateInfo(fieldName, x, y) {
+            document.getElementById('coordinateInfo').classList.add('hidden');
+            document.getElementById('selectedFieldInfo').classList.remove('hidden');
+            
+            document.getElementById('selectedFieldName').textContent = fieldName.replace('_', ' ').toUpperCase();
+            document.getElementById('fieldX').textContent = x + 'px';
+            document.getElementById('fieldY').textContent = y + 'px';
+            document.getElementById('adjustX').value = x;
+            document.getElementById('adjustY').value = y;
+        }
+
+        function highlightField(field) {
+            const highlight = document.getElementById('fieldHighlight');
+            const rect = field.getBoundingClientRect();
+            const previewRect = document.getElementById('certificatePreview').getBoundingClientRect();
+            
+            const relativeX = rect.left - previewRect.left;
+            const relativeY = rect.top - previewRect.top;
+            
+            highlight.style.left = relativeX + 'px';
+            highlight.style.top = relativeY + 'px';
+            highlight.style.width = rect.width + 'px';
+            highlight.style.height = rect.height + 'px';
+            highlight.classList.remove('opacity-0');
+        }
+
+        // Coordinate mapping
+        function toggleCoordinateMapping() {
+            coordinatesVisible = !coordinatesVisible;
+            const overlay = document.getElementById('coordinateOverlay');
+            const markers = document.querySelectorAll('.coordinate-marker');
+            
+            if (coordinatesVisible) {
+                overlay.classList.remove('opacity-0');
+                markers.forEach(marker => marker.classList.add('visible'));
+            } else {
+                overlay.classList.add('opacity-0');
+                markers.forEach(marker => marker.classList.remove('visible'));
+            }
+        }
+
+        // Zoom controls
+        function zoomIn() {
+            currentZoom = Math.min(currentZoom + 0.1, 2.0);
+            updateZoom();
+        }
+
+        function zoomOut() {
+            currentZoom = Math.max(currentZoom - 0.1, 0.3);
+            updateZoom();
+        }
+
+        function updateZoom() {
+            const preview = document.getElementById('certificatePreview');
+            preview.style.transform = `scale(${currentZoom})`;
+            document.getElementById('zoomLevel').textContent = Math.round(currentZoom * 100) + '%';
+        }
+
+        // Pan functionality
+        function startPan(event) {
+            if (event.target.hasAttribute('data-field')) return; // Don't pan if clicking on a field
+            
+            isPanning = true;
+            panStart = { x: event.clientX, y: event.clientY };
+            document.addEventListener('mousemove', handlePan);
+            document.addEventListener('mouseup', stopPan);
+        }
+
+        function handlePan(event) {
+            if (!isPanning) return;
+            
+            const deltaX = event.clientX - panStart.x;
+            const deltaY = event.clientY - panStart.y;
+            
+            // Update pan start position
+            panStart = { x: event.clientX, y: event.clientY };
+            
+            // Move the certificate
+            const preview = document.getElementById('certificatePreview');
+            const container = preview.parentElement;
+            container.scrollLeft -= deltaX;
+            container.scrollTop -= deltaY;
+        }
+
+        function stopPan() {
+            isPanning = false;
+            document.removeEventListener('mousemove', handlePan);
+            document.removeEventListener('mouseup', stopPan);
+        }
+
+        // Certificate navigation
+        function previousCertificate() {
+            if (certificateIndex > 1) {
+                certificateIndex--;
+                updateCertificateDisplay();
+            }
+        }
+
+        function nextCertificate() {
+            if (certificateIndex < totalCertificates) {
+                certificateIndex++;
+                updateCertificateDisplay();
+            }
+        }
+
+        function updateCertificateDisplay() {
+            // Update header info
+            const headerInfo = document.querySelector('.text-sm.text-text-secondary');
+            headerInfo.textContent = `AI Workshop 2025 - Certificate #${String(certificateIndex).padStart(3, '0')} of ${totalCertificates}`;
+            
+            // Update progress bar
+            const progressBar = document.querySelector('.bg-primary.h-2');
+            const progress = (certificateIndex / totalCertificates) * 100;
+            progressBar.style.width = progress + '%';
+            
+            // Update batch progress text
+            const progressText = document.querySelector('.text-sm.text-text-secondary');
+            progressText.textContent = `${certificateIndex} of ${totalCertificates}`;
+            
+            // Simulate loading new certificate data
+            loadCertificateData(certificateIndex);
+        }
+
+        function loadCertificateData(index) {
+            // Sample data - in real implementation, this would fetch from server
+            const sampleNames = [
+                'Sarah Michelle Johnson',
+                'Michael Robert Chen', 
+                'Emily Catherine Davis',
+                'James Alexander Wilson',
+                'Maria Isabel Rodriguez'
+            ];
+            
+            const randomName = sampleNames[Math.floor(Math.random() * sampleNames.length)];
+            const certificateId = `AI-WS-2025-${String(index).padStart(3, '0')}`;
+            
+            // Update form inputs
+            document.querySelector('input[value="Sarah Michelle Johnson"]').value = randomName;
+            document.querySelector('input[value*="AI-WS-2025"]').value = certificateId;
+            
+            // Update preview
+            updatePreviewData('recipient_name', randomName);
+            updatePreviewData('certificate_id', certificateId);
+        }
+
+        // Data updates
+        function updatePreviewData(field, value) {
+            const fieldElement = document.querySelector(`[data-field="${field}"]`);
+            if (fieldElement) {
+                if (field === 'recipient_name') {
+                    fieldElement.querySelector('h2').textContent = value;
+                } else if (field === 'achievement') {
+                    fieldElement.querySelector('h3').textContent = value;
+                } else if (field === 'date') {
+                    const date = new Date(value).toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+                    fieldElement.querySelector('p:last-child').textContent = date;
+                } else if (field === 'signature') {
+                    fieldElement.querySelector('p:last-child').textContent = value;
+                } else if (field === 'certificate_id') {
+                    fieldElement.textContent = `Certificate ID: ${value}`;
+                }
+            }
+        }
+
+        // Coordinate adjustments
+        function adjustFieldPosition() {
+            if (!selectedField) return;
+            
+            const x = document.getElementById('adjustX').value;
+            const y = document.getElementById('adjustY').value;
+            
+            document.getElementById('fieldX').textContent = x + 'px';
+            document.getElementById('fieldY').textContent = y + 'px';
+        }
+
+        function applyCoordinateAdjustment() {
+            if (!selectedField) return;
+            
+            const x = document.getElementById('adjustX').value;
+            const y = document.getElementById('adjustY').value;
+            
+            const field = document.querySelector(`[data-field="${selectedField}"]`);
+            if (field) {
+                field.style.left = x + 'px';
+                field.style.top = y + 'px';
+                field.setAttribute('data-coords', `${x},${y}`);
+                
+                // Update coordinate marker
+                const marker = field.querySelector('.coordinate-marker');
+                if (marker) {
+                    marker.setAttribute('data-x', x);
+                    marker.setAttribute('data-y', y);
+                }
+                
+                // Show success message
+                showToast('Coordinates updated successfully!', 'success');
+            }
+        }
+
+        // Export functions
+        function exportToPDF() {
+            exportSingle();
+        }
+
+        function exportSingle() {
+            showToast('Exporting certificate as PDF...', 'info');
+            // Simulate export process
+            setTimeout(() => {
+                showToast('Certificate exported successfully!', 'success');
+            }, 2000);
+        }
+
+        function exportBatch() {
+            showToast(`Preparing batch export of ${totalCertificates} certificates...`, 'info');
+            // Simulate batch export process
+            setTimeout(() => {
+                showToast('Batch export completed successfully!', 'success');
+            }, 3000);
+        }
+
+        function printPreview() {
+            window.print();
+        }
+
+        // Utility functions
+        function toggleFullscreen() {
+            const preview = document.getElementById('certificatePreview');
+            if (document.fullscreenElement) {
+                document.exitFullscreen();
+            } else {
+                preview.requestFullscreen();
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `fixed top-4 right-4 px-4 py-2 rounded-lg shadow-lg z-50 text-white ${
+                type === 'success' ? 'bg-success' : 
+                type === 'error' ? 'bg-error' : 
+                type === 'warning' ? 'bg-warning' : 'bg-primary'
+            }`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // Navigation functions
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        function toggleNotifications() {
+            console.log('Toggle notifications');
+        }
+
+        function toggleUserMenu() {
+            console.log('Toggle user menu');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set up coordinate markers
+            document.querySelectorAll('[data-field]').forEach(field => {
+                const coords = field.getAttribute('data-coords').split(',');
+                const marker = field.querySelector('.coordinate-marker');
+                if (marker) {
+                    marker.style.left = coords[0] + 'px';
+                    marker.style.top = coords[1] + 'px';
+                }
+            });
+
+            // Click outside to deselect
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('[data-field]') && !event.target.closest('#selectedFieldInfo')) {
+                    // Deselect all fields
+                    document.querySelectorAll('[data-field]').forEach(field => {
+                        field.classList.remove('selected');
+                    });
+                    selectedField = null;
+                    
+                    // Hide coordinate info
+                    document.getElementById('selectedFieldInfo').classList.add('hidden');
+                    document.getElementById('coordinateInfo').classList.remove('hidden');
+                    document.getElementById('fieldHighlight').classList.add('opacity-0');
+                }
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', function(event) {
+                if (event.ctrlKey || event.metaKey) {
+                    switch (event.key) {
+                        case '=':
+                        case '+':
+                            event.preventDefault();
+                            zoomIn();
+                            break;
+                        case '-':
+                            event.preventDefault();
+                            zoomOut();
+                            break;
+                        case 's':
+                            event.preventDefault();
+                            exportSingle();
+                            break;
+                    }
+                }
+                
+                // Arrow keys for navigation
+                if (event.key === 'ArrowLeft') {
+                    previousCertificate();
+                } else if (event.key === 'ArrowRight') {
+                    nextCertificate();
+                }
+            });
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

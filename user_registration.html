@@ -1,0 +1,556 @@
+\<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration - Merito</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  
+  <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fmerito7258back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background min-h-screen">
+    <!-- Header Navigation -->
+    <header class="bg-surface shadow-custom-sm border-b border-secondary-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <svg class="h-8 w-8 text-primary" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L3 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-13-5z"/>
+                            <path d="M14 16l-2-2-1.41 1.41L14 18.83l6-6L18.59 11.41 14 16z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-semibold text-text-primary">Merito</h1>
+                        <p class="text-xs text-text-secondary">Event Management Platform</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="user_login.html" class="text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Login
+                    </a>
+                    <a href="admin_dashboard.html" class="text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                    </a>
+                    <a href="event_management.html" class="text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-calendar-alt mr-2"></i>Events
+                    </a>
+                    <a href="certificate_generator.html" class="text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-certificate mr-2"></i>Certificates
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button type="button" class="text-text-secondary hover:text-primary transition-fast" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4">
+                <div class="space-y-2">
+                    <a href="user_login.html" class="block px-3 py-2 text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Login
+                    </a>
+                    <a href="admin_dashboard.html" class="block px-3 py-2 text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                    </a>
+                    <a href="event_management.html" class="block px-3 py-2 text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-calendar-alt mr-2"></i>Events
+                    </a>
+                    <a href="certificate_generator.html" class="block px-3 py-2 text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-certificate mr-2"></i>Certificates
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-md mx-auto">
+            <!-- Registration Header -->
+            <div class="text-center mb-8">
+                <div class="mx-auto w-16 h-16 bg-primary-50 rounded-full flex items-center justify-center mb-4">
+                    <i class="fas fa-user-plus text-2xl text-primary"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-text-primary mb-2">Create Account</h2>
+                <p class="text-text-secondary">Join Merito to manage events and generate certificates</p>
+            </div>
+
+            <!-- Registration Form -->
+            <div class="bg-surface rounded-lg shadow-custom-md p-6 border border-secondary-200">
+                <form id="registrationForm" class="space-y-6">
+                    <!-- Full Name -->
+                    <div class="floating-label-group">
+                        <input 
+                            type="text" 
+                            id="fullName" 
+                            name="fullName"
+                            class="floating-label-input" 
+                            placeholder=" "
+                            required
+                        >
+                        <label for="fullName" class="floating-label">Full Name</label>
+                        <div id="fullNameError" class="error-message hidden">
+                            <i class="fas fa-exclamation-circle mr-1"></i>
+                            Please enter your full name
+                        </div>
+                    </div>
+
+                    <!-- Email Address -->
+                    <div class="floating-label-group">
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email"
+                            class="floating-label-input" 
+                            placeholder=" "
+                            required
+                        >
+                        <label for="email" class="floating-label">Email Address</label>
+                        <div id="emailError" class="error-message hidden">
+                            <i class="fas fa-exclamation-circle mr-1"></i>
+                            Please enter a valid email address
+                        </div>
+                    </div>
+
+                    <!-- Institution/Organization -->
+                    <div class="floating-label-group">
+                        <input 
+                            type="text" 
+                            id="institution" 
+                            name="institution"
+                            class="floating-label-input" 
+                            placeholder=" "
+                            required
+                        >
+                        <label for="institution" class="floating-label">Institution/Organization</label>
+                        <div id="institutionError" class="error-message hidden">
+                            <i class="fas fa-exclamation-circle mr-1"></i>
+                            Please enter your institution or organization
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="floating-label-group">
+                        <div class="relative">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password"
+                                class="floating-label-input pr-12" 
+                                placeholder=" "
+                                required
+                                minlength="8"
+                            >
+                            <label for="password" class="floating-label">Password</label>
+                            <button 
+                                type="button" 
+                                class="absolute right-3 top-1/2 transform -translate-y-1/2 text-text-secondary hover:text-primary transition-fast"
+                                onclick="togglePassword('password')"
+                            >
+                                <i id="passwordIcon" class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div id="passwordError" class="error-message hidden">
+                            <i class="fas fa-exclamation-circle mr-1"></i>
+                            Password must be at least 8 characters long
+                        </div>
+                        <div class="text-xs text-text-secondary mt-1">
+                            Must contain at least 8 characters
+                        </div>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="floating-label-group">
+                        <div class="relative">
+                            <input 
+                                type="password" 
+                                id="confirmPassword" 
+                                name="confirmPassword"
+                                class="floating-label-input pr-12" 
+                                placeholder=" "
+                                required
+                            >
+                            <label for="confirmPassword" class="floating-label">Confirm Password</label>
+                            <button 
+                                type="button" 
+                                class="absolute right-3 top-1/2 transform -translate-y-1/2 text-text-secondary hover:text-primary transition-fast"
+                                onclick="togglePassword('confirmPassword')"
+                            >
+                                <i id="confirmPasswordIcon" class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div id="confirmPasswordError" class="error-message hidden">
+                            <i class="fas fa-exclamation-circle mr-1"></i>
+                            Passwords do not match
+                        </div>
+                    </div>
+
+                    <!-- Role Selection -->
+                    <div class="space-y-4">
+                        <label class="block text-sm font-medium text-text-primary">Account Type</label>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <input 
+                                    id="roleStudent" 
+                                    name="role" 
+                                    type="radio" 
+                                    value="student"
+                                    class="h-4 w-4 text-primary focus:ring-primary border-secondary-300"
+                                    checked
+                                    onchange="handleRoleChange()"
+                                >
+                                <label for="roleStudent" class="ml-3 block text-sm text-text-primary cursor-pointer">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-graduation-cap text-accent mr-2"></i>
+                                        <div>
+                                            <div class="font-medium">Student</div>
+                                            <div class="text-xs text-text-secondary">Access events and view certificates</div>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="flex items-center">
+                                <input 
+                                    id="roleAdmin" 
+                                    name="role" 
+                                    type="radio" 
+                                    value="admin"
+                                    class="h-4 w-4 text-primary focus:ring-primary border-secondary-300"
+                                    onchange="handleRoleChange()"
+                                >
+                                <label for="roleAdmin" class="ml-3 block text-sm text-text-primary cursor-pointer">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-user-shield text-warning mr-2"></i>
+                                        <div>
+                                            <div class="font-medium">Administrator</div>
+                                            <div class="text-xs text-text-secondary">Manage events and generate certificates</div>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Admin Key Field (Hidden by default) -->
+                    <div id="adminKeySection" class="floating-label-group hidden">
+                        <input 
+                            type="password" 
+                            id="adminKey" 
+                            name="adminKey"
+                            class="floating-label-input" 
+                            placeholder=" "
+                        >
+                        <label for="adminKey" class="floating-label">Admin Access Key</label>
+                        <div id="adminKeyError" class="error-message hidden">
+                            <i class="fas fa-exclamation-circle mr-1"></i>
+                            Invalid admin key
+                        </div>
+                        <div class="text-xs text-text-secondary mt-1">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            Contact your system administrator for the admin key
+                        </div>
+                    </div>
+
+                    <!-- Terms and Conditions -->
+                    <div class="flex items-start">
+                        <input 
+                            id="terms" 
+                            name="terms" 
+                            type="checkbox" 
+                            class="h-4 w-4 text-primary focus:ring-primary border-secondary-300 rounded mt-1"
+                            required
+                        >
+                        <label for="terms" class="ml-3 text-sm text-text-secondary">
+                            I agree to the 
+                            <a href="javascript:void(0)" class="text-primary hover:text-primary-700 underline">Terms of Service</a> 
+                            and 
+                            <a href="javascript:void(0)" class="text-primary hover:text-primary-700 underline">Privacy Policy</a>
+                        </label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button 
+                        type="submit" 
+                        id="submitBtn"
+                        class="w-full btn-primary disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+                        disabled
+                    >
+                        <i class="fas fa-user-plus mr-2"></i>
+                        Create Account
+                    </button>
+
+                    <!-- Success Message -->
+                    <div id="successMessage" class="hidden bg-success-50 border border-success-200 rounded-lg p-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-success mr-3"></i>
+                            <div>
+                                <h4 class="text-success font-medium">Account Created Successfully!</h4>
+                                <p class="text-success-600 text-sm mt-1">Redirecting to your dashboard...</p>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Login Redirect -->
+                <div class="mt-6 text-center">
+                    <p class="text-text-secondary text-sm">
+                        Already have an account? 
+                        <a href="user_login.html" class="text-primary hover:text-primary-700 font-medium transition-fast">
+                            Sign in here
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Security Notice -->
+            <div class="mt-6 bg-accent-50 border border-accent-200 rounded-lg p-4">
+                <div class="flex items-start">
+                    <i class="fas fa-shield-alt text-accent mr-3 mt-1"></i>
+                    <div>
+                        <h4 class="text-accent font-medium text-sm">Secure Registration</h4>
+                        <p class="text-accent-600 text-xs mt-1">
+                            Your information is encrypted and protected. We never share your data with third parties.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface border-t border-secondary-200 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="text-center text-text-secondary text-sm">
+                <p>&copy; 2025 Merito. All Rights Reserved.</p>
+                <div class="mt-2 space-x-4">
+                    <a href="javascript:void(0)" class="hover:text-primary transition-fast">Privacy Policy</a>
+                    <a href="javascript:void(0)" class="hover:text-primary transition-fast">Terms of Service</a>
+                    <a href="javascript:void(0)" class="hover:text-primary transition-fast">Support</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Form validation and interaction logic
+        const form = document.getElementById('registrationForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const adminKeySection = document.getElementById('adminKeySection');
+        
+        // Mock admin key for validation
+        const VALID_ADMIN_KEY = 'ADMIN2025';
+        
+        // Mock existing emails for duplicate check
+        const existingEmails = [
+            'admin@merito.com',
+            'test@university.edu',
+            'demo@college.edu'
+        ];
+
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Toggle password visibility
+        function togglePassword(fieldId) {
+            const field = document.getElementById(fieldId);
+            const icon = document.getElementById(fieldId + 'Icon');
+            
+            if (field.type === 'password') {
+                field.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                field.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // Handle role change
+        function handleRoleChange() {
+            const adminRole = document.getElementById('roleAdmin');
+            const adminKeySection = document.getElementById('adminKeySection');
+            
+            if (adminRole.checked) {
+                adminKeySection.classList.remove('hidden');
+                document.getElementById('adminKey').required = true;
+            } else {
+                adminKeySection.classList.add('hidden');
+                document.getElementById('adminKey').required = false;
+                document.getElementById('adminKey').value = '';
+                hideError('adminKey');
+            }
+            
+            validateForm();
+        }
+
+        // Validation functions
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function validatePassword(password) {
+            return password.length >= 8;
+        }
+
+        function showError(fieldId, message) {
+            const field = document.getElementById(fieldId);
+            const errorDiv = document.getElementById(fieldId + 'Error');
+            
+            field.classList.add('input-error');
+            errorDiv.classList.remove('hidden');
+            if (message) {
+                errorDiv.innerHTML = `<i class="fas fa-exclamation-circle mr-1"></i>${message}`;
+            }
+        }
+
+        function hideError(fieldId) {
+            const field = document.getElementById(fieldId);
+            const errorDiv = document.getElementById(fieldId + 'Error');
+            
+            field.classList.remove('input-error');
+            field.classList.add('input-success');
+            errorDiv.classList.add('hidden');
+        }
+
+        function validateField(fieldId) {
+            const field = document.getElementById(fieldId);
+            const value = field.value.trim();
+            
+            switch (fieldId) {
+                case 'fullName':
+                    if (value.length < 2) {
+                        showError(fieldId, 'Full name must be at least 2 characters');
+                        return false;
+                    }
+                    break;
+                    
+                case 'email':
+                    if (!validateEmail(value)) {
+                        showError(fieldId, 'Please enter a valid email address');
+                        return false;
+                    }
+                    if (existingEmails.includes(value.toLowerCase())) {
+                        showError(fieldId, 'This email is already registered');
+                        return false;
+                    }
+                    break;
+                    
+                case 'institution':
+                    if (value.length < 2) {
+                        showError(fieldId, 'Institution name must be at least 2 characters');
+                        return false;
+                    }
+                    break;
+                    
+                case 'password':
+                    if (!validatePassword(value)) {
+                        showError(fieldId, 'Password must be at least 8 characters long');
+                        return false;
+                    }
+                    break;
+                    
+                case 'confirmPassword':
+                    const password = document.getElementById('password').value;
+                    if (value !== password) {
+                        showError(fieldId, 'Passwords do not match');
+                        return false;
+                    }
+                    break;
+                    
+                case 'adminKey':
+                    const adminRole = document.getElementById('roleAdmin');
+                    if (adminRole.checked && value !== VALID_ADMIN_KEY) {
+                        showError(fieldId, 'Invalid admin access key');
+                        return false;
+                    }
+                    break;
+            }
+            
+            hideError(fieldId);
+            return true;
+        }
+
+        function validateForm() {
+            const fields = ['fullName', 'email', 'institution', 'password', 'confirmPassword'];
+            const adminRole = document.getElementById('roleAdmin');
+            const termsChecked = document.getElementById('terms').checked;
+            
+            if (adminRole.checked) {
+                fields.push('adminKey');
+            }
+            
+            let isValid = true;
+            fields.forEach(fieldId => {
+                if (!validateField(fieldId)) {
+                    isValid = false;
+                }
+            });
+            
+            isValid = isValid && termsChecked;
+            
+            submitBtn.disabled = !isValid;
+            return isValid;
+        }
+
+        // Add event listeners
+        ['fullName', 'email', 'institution', 'password', 'confirmPassword', 'adminKey'].forEach(fieldId => {
+            const field = document.getElementById(fieldId);
+            field.addEventListener('input', () => validateField(fieldId));
+            field.addEventListener('blur', () => validateField(fieldId));
+        });
+
+        document.getElementById('terms').addEventListener('change', validateForm);
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!validateForm()) {
+                return;
+            }
+            
+            // Show loading state
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Creating Account...';
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                const successMessage = document.getElementById('successMessage');
+                successMessage.classList.remove('hidden');
+                
+                // Hide form
+                form.style.display = 'none';
+                
+                // Redirect after success
+                setTimeout(() => {
+                    const role = document.querySelector('input[name="role"]:checked').value;
+                    if (role === 'admin') {
+                        window.location.href = 'admin_dashboard.html';
+                    } else {
+                        window.location.href = 'student_dashboard.html';
+                    }
+                }, 2000);
+            }, 1500);
+        });
+
+        // Initial validation
+        validateForm();
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

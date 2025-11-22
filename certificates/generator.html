@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+{% block title %}Certificate Generator · Merito{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+    <div class="bg-surface border border-secondary-200 rounded-lg shadow-custom-md p-6">
+        <h2 class="text-3xl font-semibold text-text-primary mb-2">Bulk Certificate Generator</h2>
+        <p class="text-text-secondary">Upload participant data, map coordinates, preview, and export personalised certificates.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-8">
+            <section class="bg-surface border border-secondary-200 rounded-lg shadow-custom-sm p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-xl font-semibold text-text-primary">Step 1 · Attendee Data</h3>
+                        <p class="text-text-secondary text-sm">Upload Excel or CSV with columns: Name, Course, Email</p>
+                    </div>
+                    {% if data_filename %}
+                        <span class="text-sm text-success">Loaded: {{ data_filename }} ({{ attendee_count }} rows)</span>
+                    {% endif %}
+                </div>
+                <form method="POST" enctype="multipart/form-data" class="flex flex-col gap-4" id="dataUploadForm">
+                    <input type="hidden" name="intent" value="upload_data">
+                    <input type="file" name="data_file" accept=".xlsx,.xls,.csv" class="border border-dashed border-secondary-300 rounded-lg p-4">
+                    <button class="btn-secondary self-start">
+                        <i class="fas fa-upload mr-2"></i>Upload Data File
+                    </button>
+                </form>
+
+                {% if data_preview %}
+                    <div class="overflow-auto border border-secondary-200 rounded-lg">
+                        <table class="min-w-full text-sm">
+                            <thead class="bg-secondary-50 text-text-secondary">
+                                <tr>
+                                    {% for key in data_preview[0].keys() %}
+                                        <th class="px-4 py-2 text-left font-medium">{{ key|capitalize }}</th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in data_preview %}
+                                    <tr class="border-t border-secondary-100">
+                                        {% for value in row.values() %}
+                                            <td class="px-4 py-2 text-text-primary">{{ value }}</td>
+                                        {% endfor %}
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% endif %}
+            </section>
+
+            <section class="bg-surface border border-secondary-200 rounded-lg shadow-custom-sm p-6 space-y-6">
+                <div>
+                    <h3 class="text-xl font-semibold text-text-primary">Step 2 · Template & Fonts</h3>
+                    <p class="text-text-secondary text-sm">Choose one of the default templates or upload your own PNG/JPG background.</p>
+                </div>
+                <form method="POST" enctype="multipart/form-data" class="flex flex-col gap-4" id="templateUploadForm">
+                    <input type="hidden" name="intent" value="upload_template">
+                    <input type="file" name="template_file" accept=".png,.jpg,.jpeg" class="border border-dashed border-secondary-300 rounded-lg p-4">
+                    <button class="btn-secondary self-start">
+                        <i class="fas fa-image mr-2"></i>Upload Template
+                    </button>
+                </form>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {% for template in templates %}
+                        <label class="border rounded-lg p-4 flex items-center space-x-4 cursor-pointer hover:border-primary transition-fast">
+                            <input type="radio" name="template_radio_proxy" value="{{ template.path.name }}" class="hidden" data-template-input data-template-url="{{ url_for('static', filename='uploads/templates/' ~ template.path.name) }}" {{ 'checked' if loop.first else '' }}>
+                            <div class="w-12 h-12 rounded-lg border border-secondary-200 overflow-hidden">
+                                <img src="{{ url_for('static', filename='uploads/templates/' ~ template.path.name) }}" alt="{{ template.name }}" class="object-cover w-full h-full template-thumb">
+                            </div>
+                            <div>
+                                <p class="font-medium text-text-primary">{{ template.name }}</p>
+                                <p class="text-xs text-text-secondary">{{ 'Default' if template.is_default else 'Custom' }}</p>
+                            </div>
+                        </label>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="bg-surface border border-secondary-200 rounded-lg shadow-custom-sm p-6 space-y-6">
+                <div>
+                    <h3 class="text-xl font-semibold text-text-primary">Steps 3 & 4 · Common Details</h3>
+                    <p class="text-text-secondary text-sm">These values remain constant across certificates.</p>
+                </div>
+                <form method="POST" id="certificateForm" class="space-y-6">
+                    <input type="hidden" name="intent" id="certificateFormIntent">
+                    <input type="hidden" name="mapping_json" id="mapping_json" value="{}">
+                    <input type="hidden" name="template_filename" id="template_filename" value="{{ templates[0].path.name if templates else '' }}">
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="floating-label-group">
+                            <input type="text" name="event_name" id="event_name" class="floating-label-input" placeholder=" ">
+                            <label class="floating-label" for="event_name">Event Name</label>
+                        </div>
+                        <div class="floating-label-group">
+                            <input type="text" name="event_body" id="event_body" class="floating-label-input" placeholder=" ">
+                            <label class="floating-label" for="event_body">Organising Body / Tagline</label>
+                        </div>
+                        <div class="floating-label-group">
+                            <input type="text" name="signature_name" id="signature_name" class="floating-label-input" placeholder=" ">
+                            <label class="floating-label" for="signature_name">Signature Name</label>
+                        </div>
+                        <div class="floating-label-group">
+                            <input type="text" name="certificate_date" id="certificate_date" class="floating-label-input" placeholder=" ">
+                            <label class="floating-label" for="certificate_date">Displayed Date</label>
+                        </div>
+                        <div class="floating-label-group">
+                            <input type="text" name="certificate_prefix" id="certificate_prefix" class="floating-label-input" placeholder=" " value="001">
+                            <label class="floating-label" for="certificate_prefix">Certificate No. Prefix</label>
+                        </div>
+                        <div class="floating-label-group">
+                            <input type="text" name="certificate_date_code" id="certificate_date_code" class="floating-label-input" placeholder=" " value="{{ now().strftime('%d%m%Y') }}">
+                            <label class="floating-label" for="certificate_date_code">Date Code (for numbering)</label>
+                        </div>
+                        <div class="floating-label-group md:col-span-2">
+                            <select name="font_name" id="font_name" class="floating-label-input" required>
+                                <option value="" disabled selected>Select font</option>
+                                {% for font in fonts %}
+                                    <option value="{{ font.name }}">{{ font.name }}</option>
+                                {% endfor %}
+                            </select>
+                            <label class="floating-label" for="font_name">Font Family</label>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h4 class="text-lg font-semibold text-text-primary">Coordinate Mapping</h4>
+                        <div class="flex flex-wrap gap-3" id="fieldSelector">
+                            {% for field in mapper_fields %}
+                                <button type="button" class="px-3 py-1 rounded-full border border-secondary-300 text-sm text-text-secondary hover:border-primary hover:text-primary transition-fast field-chip" data-field="{{ field.key }}">
+                                    {{ field.label }}
+                                </button>
+                            {% endfor %}
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                            <div class="lg:col-span-2 border border-secondary-200 rounded-lg overflow-hidden relative">
+                                <div class="aspect-[4/3] bg-secondary-50 flex items-center justify-center relative" id="templateCanvas">
+                                    <img id="templateImage" src="{{ url_for('static', filename='uploads/templates/' ~ templates[0].path.name) if templates else '' }}" alt="Template preview" class="object-contain max-h-[70vh]">
+                                    <div id="templateMarkers" class="absolute inset-0 pointer-events-none"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-4 border border-secondary-200 rounded-lg p-4">
+                                <h5 class="font-medium text-text-primary">Selected Field Settings</h5>
+                                <div class="floating-label-group">
+                                    <input type="number" id="fontSizeInput" class="floating-label-input" placeholder=" " min="12" max="120" step="2">
+                                    <label class="floating-label" for="fontSizeInput">Font Size</label>
+                                </div>
+                                <div class="floating-label-group">
+                                    <input type="color" id="fontColorInput" class="floating-label-input h-12" value="#1E293B">
+                                    <label class="floating-label" for="fontColorInput">Font Color</label>
+                                </div>
+                                <div class="floating-label-group">
+                                    <select id="alignmentInput" class="floating-label-input">
+                                        <option value="center">Center</option>
+                                        <option value="left">Left</option>
+                                        <option value="right">Right</option>
+                                    </select>
+                                    <label class="floating-label" for="alignmentInput">Alignment</label>
+                                </div>
+                                <p class="text-xs text-text-secondary">Click anywhere on the certificate to set coordinates for the active field.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-4">
+                        <button type="button" class="btn-secondary" data-intent="generate_preview">
+                            <i class="fas fa-eye mr-2"></i>Preview with Sample Data
+                        </button>
+                        <button type="button" class="btn-primary" data-intent="generate_certificates">
+                            <i class="fas fa-bolt mr-2"></i>Generate Certificates
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+        <div class="space-y-8">
+            <section class="bg-surface border border-secondary-200 rounded-lg shadow-custom-sm p-6 space-y-4">
+                <h3 class="text-xl font-semibold text-text-primary">Live Preview</h3>
+                <p class="text-text-secondary text-sm">Generate a quick preview using the first attendee row.</p>
+                {% if preview_image %}
+                    <img src="{{ preview_image }}" alt="Certificate preview" class="rounded-lg border border-secondary-200">
+                {% else %}
+                    <div class="p-6 border border-dashed border-secondary-300 rounded-lg text-center text-text-secondary text-sm">
+                        No preview yet. Configure coordinates and click “Preview”.
+                    </div>
+                {% endif %}
+            </section>
+
+            <section class="bg-surface border border-secondary-200 rounded-lg shadow-custom-sm p-6 space-y-3">
+                <h3 class="text-xl font-semibold text-text-primary">Generation Tips</h3>
+                <ul class="text-sm text-text-secondary space-y-2 list-disc list-inside">
+                    <li>Ensure column headers exactly match Name, Course, Email (case-insensitive).</li>
+                    <li>Use the same aspect ratio for custom templates to keep coordinates consistent.</li>
+                    <li>Generate previews until the layout looks correct, then export the ZIP.</li>
+                </ul>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block body_scripts %}
+<script>
+    window.meritoMapperConfig = {
+        fields: {{ mapper_fields|tojson }},
+        mapping: {},
+        defaultFontSize: 42
+    };
+</script>
+<script src="{{ url_for('static', filename='js/coords.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/preview.js') }}" defer></script>
+{% endblock %}
+
+

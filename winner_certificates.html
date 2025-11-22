@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winner Certificates - Merito</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  
+  <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fmerito7258back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background min-h-screen">
+    <!-- Header Navigation -->
+    <header class="bg-surface shadow-custom-sm border-b border-secondary-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <svg class="h-8 w-8 text-primary" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L3 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-13-5z"/>
+                            <path d="M14 16l-2-2-1.41 1.41L14 18.83l6-6L18.59 11.41 14 16z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-semibold text-text-primary">Merito</h1>
+                        <p class="text-xs text-text-secondary">Event Management Platform</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="admin_dashboard.html" class="text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                    </a>
+                    <a href="event_management.html" class="text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-calendar-alt mr-2"></i>Events
+                    </a>
+                    <a href="certificate_generator.html" class="text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-certificate mr-2"></i>Certificates
+                    </a>
+                    <a href="winner_certificates.html" class="text-primary font-medium">
+                        <i class="fas fa-trophy mr-2"></i>Winner Certificates
+                    </a>
+                    <a href="user_login.html" class="text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button type="button" class="text-text-secondary hover:text-primary transition-fast" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4">
+                <div class="space-y-2">
+                    <a href="admin_dashboard.html" class="block px-3 py-2 text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                    </a>
+                    <a href="event_management.html" class="block px-3 py-2 text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-calendar-alt mr-2"></i>Events
+                    </a>
+                    <a href="certificate_generator.html" class="block px-3 py-2 text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-certificate mr-2"></i>Certificates
+                    </a>
+                    <a href="winner_certificates.html" class="block px-3 py-2 text-primary font-medium">
+                        <i class="fas fa-trophy mr-2"></i>Winner Certificates
+                    </a>
+                    <a href="user_login.html" class="block px-3 py-2 text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <!-- Page Header -->
+            <div class="mb-8">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-3xl font-bold text-text-primary flex items-center">
+                            <i class="fas fa-trophy text-warning mr-3"></i>
+                            Winner Certificates
+                        </h2>
+                        <p class="text-text-secondary mt-2">Create distinguished certificates for event winners with enhanced customization</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-warning-50 px-4 py-2 rounded-lg border border-warning-200">
+                            <div class="flex items-center">
+                                <i class="fas fa-medal text-warning mr-2"></i>
+                                <span class="text-warning font-medium">Ceremonial Edition</span>
+                            </div>
+                        </div>
+                        <div class="bg-primary-50 px-4 py-2 rounded-lg">
+                            <div class="flex items-center">
+                                <i class="fas fa-calendar-alt text-primary mr-2"></i>
+                                <span class="text-primary font-medium">November 12, 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Winner Selection Progress -->
+            <div class="mb-8">
+                <div class="flex items-center justify-between bg-surface rounded-lg p-6 shadow-custom-sm border border-secondary-200">
+                    <div class="flex items-center space-x-8">
+                        <div class="flex items-center">
+                            <div id="step1" class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-medium">
+                                1
+                            </div>
+                            <span class="ml-3 text-text-primary font-medium">Winner Selection</span>
+                        </div>
+                        <div class="w-16 h-1 bg-secondary-200 rounded">
+                            <div id="progress1" class="h-full bg-warning rounded transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <div class="flex items-center">
+                            <div id="step2" class="w-8 h-8 bg-secondary-200 text-text-secondary rounded-full flex items-center justify-center text-sm font-medium">
+                                2
+                            </div>
+                            <span class="ml-3 text-text-secondary">Template Customization</span>
+                        </div>
+                        <div class="w-16 h-1 bg-secondary-200 rounded">
+                            <div id="progress2" class="h-full bg-warning rounded transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <div class="flex items-center">
+                            <div id="step3" class="w-8 h-8 bg-secondary-200 text-text-secondary rounded-full flex items-center justify-center text-sm font-medium">
+                                3
+                            </div>
+                            <span class="ml-3 text-text-secondary">Preview & Generate</span>
+                        </div>
+                        <div class="w-16 h-1 bg-secondary-200 rounded">
+                            <div id="progress3" class="h-full bg-warning rounded transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <div class="flex items-center">
+                            <div id="step4" class="w-8 h-8 bg-secondary-200 text-text-secondary rounded-full flex items-center justify-center text-sm font-medium">
+                                4
+                            </div>
+                            <span class="ml-3 text-text-secondary">Distribution</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Left Column - Winner Selection & Data Preview -->
+                <div class="lg:col-span-2 space-y-8">
+                    <!-- Winner Selection Section -->
+                    <div class="bg-surface rounded-lg shadow-custom-md border border-secondary-200">
+                        <div class="p-6 border-b border-secondary-200">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-lg font-semibold text-text-primary flex items-center">
+                                        <i class="fas fa-users-crown text-warning mr-2"></i>
+                                        Winner Selection
+                                    </h3>
+                                    <p class="text-text-secondary text-sm mt-1">Select winners and assign achievement categories</p>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <button onclick="importWinnersFromExcel()" class="btn-secondary text-sm">
+                                        <i class="fas fa-file-excel mr-2"></i>Import from Excel
+                                    </button>
+                                    <button onclick="openBulkWinnerModal()" class="btn-primary text-sm">
+                                        <i class="fas fa-plus mr-2"></i>Add Winners
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <!-- Achievement Categories -->
+                            <div class="mb-6">
+                                <h4 class="font-medium text-text-primary mb-4">Achievement Categories</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <div class="category-card bg-gradient-to-br from-yellow-50 to-yellow-100 border-2 border-yellow-300 rounded-lg p-4 cursor-pointer transition-all duration-300 hover:shadow-md" onclick="selectCategory('first')">
+                                        <div class="text-center">
+                                            <div class="w-12 h-12 bg-yellow-500 rounded-full mx-auto mb-3 flex items-center justify-center">
+                                                <i class="fas fa-medal text-white text-xl"></i>
+                                            </div>
+                                            <h5 class="font-semibold text-yellow-800">First Place</h5>
+                                            <p class="text-xs text-yellow-600 mt-1">Gold Achievement</p>
+                                            <div class="text-2xl font-bold text-yellow-700 mt-2" id="firstCount">0</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="category-card bg-gradient-to-br from-gray-50 to-gray-100 border-2 border-gray-300 rounded-lg p-4 cursor-pointer transition-all duration-300 hover:shadow-md" onclick="selectCategory('second')">
+                                        <div class="text-center">
+                                            <div class="w-12 h-12 bg-gray-500 rounded-full mx-auto mb-3 flex items-center justify-center">
+                                                <i class="fas fa-medal text-white text-xl"></i>
+                                            </div>
+                                            <h5 class="font-semibold text-gray-800">Runner-up</h5>
+                                            <p class="text-xs text-gray-600 mt-1">Silver Achievement</p>
+                                            <div class="text-2xl font-bold text-gray-700 mt-2" id="secondCount">0</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="category-card bg-gradient-to-br from-orange-50 to-orange-100 border-2 border-orange-300 rounded-lg p-4 cursor-pointer transition-all duration-300 hover:shadow-md" onclick="selectCategory('participation')">
+                                        <div class="text-center">
+                                            <div class="w-12 h-12 bg-orange-500 rounded-full mx-auto mb-3 flex items-center justify-center">
+                                                <i class="fas fa-certificate text-white text-xl"></i>
+                                            </div>
+                                            <h5 class="font-semibold text-orange-800">Participation</h5>
+                                            <p class="text-xs text-orange-600 mt-1">Bronze Achievement</p>
+                                            <div class="text-2xl font-bold text-orange-700 mt-2" id="participationCount">0</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Winners List -->
+                            <div id="winnersListSection" class="hidden">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="font-medium text-text-primary">Selected Winners</h4>
+                                    <div class="flex items-center space-x-2">
+                                        <span class="text-sm text-text-secondary">Total: <span id="totalWinnersCount">0</span></span>
+                                        <button onclick="clearAllWinners()" class="text-error hover:text-error-600 text-sm">
+                                            <i class="fas fa-trash mr-1"></i>Clear All
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="overflow-x-auto">
+                                    <table id="winnersTable" class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Winner Name</th>
+                                                <th>Achievement</th>
+                                                <th>Category</th>
+                                                <th>Event/Competition</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="winnersTableBody">
+                                            <!-- Winners will be populated here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Empty State -->
+                            <div id="emptyWinnersState" class="text-center py-12">
+                                <div class="mx-auto w-24 h-24 bg-warning-50 rounded-full flex items-center justify-center mb-4">
+                                    <i class="fas fa-trophy text-3xl text-warning"></i>
+                                </div>
+                                <h4 class="text-lg font-medium text-text-primary mb-2">No Winners Selected</h4>
+                                <p class="text-text-secondary mb-6">Add winners manually or import from Excel to get started</p>
+                                <div class="flex items-center justify-center space-x-4">
+                                    <button onclick="openBulkWinnerModal()" class="btn-primary">
+                                        <i class="fas fa-plus mr-2"></i>Add Winners
+                                    </button>
+                                    <button onclick="importWinnersFromExcel()" class="btn-secondary">
+                                        <i class="fas fa-file-excel mr-2"></i>Import Excel
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Premium Templates & Configuration -->
+                <div class="space-y-8">
+                    <!-- Premium Template Selection -->
+                    <div class="bg-surface rounded-lg shadow-custom-md border border-secondary-200">
+                        <div class="p-6 border-b border-secondary-200">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-lg font-semibold text-text-primary flex items-center">
+                                        <i class="fas fa-palette text-primary mr-2"></i>
+                                        Premium Templates
+                                    </h3>
+                                    <p class="text-text-secondary text-sm mt-1">Distinguished designs for ceremonial presentation</p>
+                                </div>
+                                <div class="bg-warning-50 px-3 py-1 rounded-full">
+                                    <span class="text-xs font-medium text-warning">Premium</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6 space-y-4">
+                            <!-- Gold Template -->
+                            <div class="template-option premium-template border-2 border-secondary-200 rounded-lg p-4 cursor-pointer hover:border-warning transition-fast" onclick="selectPremiumTemplate('gold')">
+                                <div class="flex items-center space-x-3">
+                                    <input type="radio" name="premiumTemplate" value="gold" class="h-4 w-4 text-warning">
+                                    <div class="flex-1">
+                                        <div class="relative">
+                                            <img src="https://images.unsplash.com/photo-1613826488979-22a112838f04" 
+                                                 alt="Gold certificate template with elegant golden borders and typography" 
+                                                 class="w-full h-24 object-cover rounded border-2 border-yellow-200"
+                                                 onerror="this.src='https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=2942&auto=format&fit=crop'; this.onerror=null;">
+                                            <div class="absolute top-1 right-1 bg-yellow-500 text-white px-2 py-1 rounded text-xs font-bold">
+                                                GOLD
+                                            </div>
+                                        </div>
+                                        <p class="text-sm font-medium text-text-primary mt-2">Royal Gold Certificate</p>
+                                        <p class="text-xs text-text-secondary">Luxurious design with gold accents and premium typography</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Silver Template -->
+                            <div class="template-option premium-template border-2 border-secondary-200 rounded-lg p-4 cursor-pointer hover:border-gray-400 transition-fast" onclick="selectPremiumTemplate('silver')">
+                                <div class="flex items-center space-x-3">
+                                    <input type="radio" name="premiumTemplate" value="silver" class="h-4 w-4 text-gray-500">
+                                    <div class="flex-1">
+                                        <div class="relative">
+                                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1c77a008f-1762940827513.png" 
+                                                 alt="Silver certificate template with sophisticated silver styling" 
+                                                 class="w-full h-24 object-cover rounded border-2 border-gray-200"
+                                                 onerror="this.src='https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=2942&auto=format&fit=crop'; this.onerror=null;">
+                                            <div class="absolute top-1 right-1 bg-gray-500 text-white px-2 py-1 rounded text-xs font-bold">
+                                                SILVER
+                                            </div>
+                                        </div>
+                                        <p class="text-sm font-medium text-text-primary mt-2">Elegant Silver Certificate</p>
+                                        <p class="text-xs text-text-secondary">Sophisticated design with silver elements and refined borders</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Bronze Template -->
+                            <div class="template-option premium-template border-2 border-secondary-200 rounded-lg p-4 cursor-pointer hover:border-orange-400 transition-fast" onclick="selectPremiumTemplate('bronze')">
+                                <div class="flex items-center space-x-3">
+                                    <input type="radio" name="premiumTemplate" value="bronze" class="h-4 w-4 text-orange-500">
+                                    <div class="flex-1">
+                                        <div class="relative">
+                                            <img src="https://images.unsplash.com/photo-1656919352796-381b84257201" 
+                                                 alt="Bronze certificate template with warm bronze tones" 
+                                                 class="w-full h-24 object-cover rounded border-2 border-orange-200"
+                                                 onerror="this.src='https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=2942&auto=format&fit=crop'; this.onerror=null;">
+                                            <div class="absolute top-1 right-1 bg-orange-600 text-white px-2 py-1 rounded text-xs font-bold">
+                                                BRONZE
+                                            </div>
+                                        </div>
+                                        <p class="text-sm font-medium text-text-primary mt-2">Classic Bronze Certificate</p>
+                                        <p class="text-xs text-text-secondary">Traditional design with bronze styling and achievement graphics</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Ceremonial Template -->
+                            <div class="template-option premium-template border-2 border-secondary-200 rounded-lg p-4 cursor-pointer hover:border-primary transition-fast" onclick="selectPremiumTemplate('ceremonial')">
+                                <div class="flex items-center space-x-3">
+                                    <input type="radio" name="premiumTemplate" value="ceremonial" class="h-4 w-4 text-primary">
+                                    <div class="flex-1">
+                                        <div class="relative">
+                                            <img src="https://images.unsplash.com/photo-1709569740962-5ce13f19b840" 
+                                                 alt="Ceremonial certificate template with formal design elements" 
+                                                 class="w-full h-24 object-cover rounded border-2 border-primary-200"
+                                                 onerror="this.src='https://images.unsplash.com/photo-1613846896023-29bec279cb83?q=80&w=2942&auto=format&fit=crop'; this.onerror=null;">
+                                            <div class="absolute top-1 right-1 bg-primary text-white px-2 py-1 rounded text-xs font-bold">
+                                                CEREMONIAL
+                                            </div>
+                                        </div>
+                                        <p class="text-sm font-medium text-text-primary mt-2">Ceremonial Excellence</p>
+                                        <p class="text-xs text-text-secondary">Formal design optimized for ceremonial presentations</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Winner-Specific Configuration -->
+                    <div class="bg-surface rounded-lg shadow-custom-md border border-secondary-200">
+                        <div class="p-6 border-b border-secondary-200">
+                            <h3 class="text-lg font-semibold text-text-primary">Winner Configuration</h3>
+                            <p class="text-text-secondary text-sm mt-1">Customize certificate details for winners</p>
+                        </div>
+                        
+                        <div class="p-6 space-y-6">
+                            <!-- Event Information -->
+                            <div class="space-y-4">
+                                <label class="block text-sm font-medium text-text-primary">Event Details</label>
+                                
+                                <div class="floating-label-group">
+                                    <input type="text" id="eventCompetition" class="floating-label-input" placeholder=" " value="Annual Innovation Championship 2025">
+                                    <label for="eventCompetition" class="floating-label">Event/Competition Name</label>
+                                </div>
+                                
+                                <div class="floating-label-group">
+                                    <input type="text" id="eventOrganizer" class="floating-label-input" placeholder=" " value="Merito Educational Excellence Foundation">
+                                    <label for="eventOrganizer" class="floating-label">Organizing Institution</label>
+                                </div>
+                                
+                                <div class="floating-label-group">
+                                    <input type="date" id="awardDate" class="floating-label-input" placeholder=" " value="2025-11-12">
+                                    <label for="awardDate" class="floating-label">Award Date</label>
+                                </div>
+                            </div>
+
+                            <!-- Signature Configuration -->
+                            <div class="space-y-4">
+                                <label class="block text-sm font-medium text-text-primary">Official Signatures</label>
+                                
+                                <div class="grid grid-cols-1 gap-4">
+                                    <div class="floating-label-group">
+                                        <input type="text" id="signature1Name" class="floating-label-input" placeholder=" " value="Dr. Sarah Johnson">
+                                        <label for="signature1Name" class="floating-label">Primary Signatory Name</label>
+                                    </div>
+                                    
+                                    <div class="floating-label-group">
+                                        <input type="text" id="signature1Title" class="floating-label-input" placeholder=" " value="Director, Educational Excellence">
+                                        <label for="signature1Title" class="floating-label">Primary Signatory Title</label>
+                                    </div>
+                                    
+                                    <div class="border-2 border-dashed border-secondary-300 rounded-lg p-4">
+                                        <div class="text-center">
+                                            <i class="fas fa-signature text-2xl text-text-secondary mb-2"></i>
+                                            <p class="text-sm font-medium text-text-primary">Upload Digital Signature</p>
+                                            <p class="text-xs text-text-secondary mb-3">PNG with transparent background</p>
+                                            <input type="file" id="digitalSignature" accept=".png" class="hidden" onchange="handleSignatureUpload(event)">
+                                            <button onclick="document.getElementById('digitalSignature').click()" class="btn-secondary text-sm">
+                                                Choose Signature File
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Official Seal Configuration -->
+                            <div class="space-y-4">
+                                <label class="block text-sm font-medium text-text-primary">Official Seal</label>
+                                
+                                <div class="border-2 border-dashed border-secondary-300 rounded-lg p-4">
+                                    <div class="text-center">
+                                        <i class="fas fa-stamp text-2xl text-text-secondary mb-2"></i>
+                                        <p class="text-sm font-medium text-text-primary">Upload Official Seal</p>
+                                        <p class="text-xs text-text-secondary mb-3">High resolution PNG/JPG</p>
+                                        <input type="file" id="officialSeal" accept=".png,.jpg,.jpeg" class="hidden" onchange="handleSealUpload(event)">
+                                        <button onclick="document.getElementById('officialSeal').click()" class="btn-secondary text-sm">
+                                            Choose Seal File
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="space-y-4">
+                        <button id="previewWinnerBtn" onclick="showWinnerPreview()" class="w-full btn-secondary disabled:opacity-50" disabled>
+                            <i class="fas fa-eye mr-2"></i>Preview Certificates
+                        </button>
+                        
+                        <button id="generateWinnerBtn" onclick="generateWinnerCertificates()" class="w-full btn-primary disabled:opacity-50" disabled>
+                            <i class="fas fa-trophy mr-2"></i>Generate Winner Certificates
+                        </button>
+                        
+                        <button id="emailDistributeBtn" onclick="openEmailDistributionModal()" class="w-full btn-secondary disabled:opacity-50" disabled>
+                            <i class="fas fa-envelope mr-2"></i>Email Distribution
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bulk Winner Addition Modal -->
+    <div id="bulkWinnerModal" class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-surface rounded-lg shadow-custom-xl max-w-2xl w-full max-h-[90vh] overflow-hidden">
+                <div class="p-6 border-b border-secondary-200">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-semibold text-text-primary">Add Winners</h3>
+                            <p class="text-text-secondary text-sm mt-1">Add multiple winners with achievement details</p>
+                        </div>
+                        <button onclick="closeBulkWinnerModal()" class="text-text-secondary hover:text-text-primary transition-fast">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="p-6 overflow-auto max-h-[70vh]">
+                    <form id="bulkWinnerForm">
+                        <div class="space-y-6">
+                            <!-- Winner Information -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="floating-label-group">
+                                    <input type="text" id="winnerName" class="floating-label-input" placeholder=" " required>
+                                    <label for="winnerName" class="floating-label">Winner Name *</label>
+                                </div>
+                                
+                                <div class="floating-label-group">
+                                    <input type="email" id="winnerEmail" class="floating-label-input" placeholder=" ">
+                                    <label for="winnerEmail" class="floating-label">Email Address</label>
+                                </div>
+                            </div>
+                            
+                            <!-- Achievement Category -->
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-3">Achievement Category *</label>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                    <label class="flex items-center p-3 border border-secondary-200 rounded-lg cursor-pointer hover:bg-yellow-50 transition-fast">
+                                        <input type="radio" name="winnerCategory" value="first" class="h-4 w-4 text-yellow-500" required>
+                                        <div class="ml-3">
+                                            <p class="font-medium text-yellow-800">First Place</p>
+                                            <p class="text-xs text-yellow-600">Gold Achievement</p>
+                                        </div>
+                                    </label>
+                                    <label class="flex items-center p-3 border border-secondary-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-fast">
+                                        <input type="radio" name="winnerCategory" value="second" class="h-4 w-4 text-gray-500">
+                                        <div class="ml-3">
+                                            <p class="font-medium text-gray-800">Runner-up</p>
+                                            <p class="text-xs text-gray-600">Silver Achievement</p>
+                                        </div>
+                                    </label>
+                                    <label class="flex items-center p-3 border border-secondary-200 rounded-lg cursor-pointer hover:bg-orange-50 transition-fast">
+                                        <input type="radio" name="winnerCategory" value="participation" class="h-4 w-4 text-orange-500">
+                                        <div class="ml-3">
+                                            <p class="font-medium text-orange-800">Participation</p>
+                                            <p class="text-xs text-orange-600">Bronze Achievement</p>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Achievement Description -->
+                            <div class="floating-label-group">
+                                <textarea id="achievementDescription" class="floating-label-input h-24 resize-none" placeholder=" ">Outstanding performance and exceptional contribution in the Annual Innovation Championship 2025</textarea>
+                                <label for="achievementDescription" class="floating-label">Achievement Description</label>
+                            </div>
+                            
+                            <!-- Competition Details -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="floating-label-group">
+                                    <input type="text" id="competitionCategory" class="floating-label-input" placeholder=" " value="Technology Innovation">
+                                    <label for="competitionCategory" class="floating-label">Competition Category</label>
+                                </div>
+                                
+                                <div class="floating-label-group">
+                                    <input type="text" id="institutionName" class="floating-label-input" placeholder=" ">
+                                    <label for="institutionName" class="floating-label">Institution/Organization</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="p-6 border-t border-secondary-200 bg-secondary-50">
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-text-secondary">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            Fields marked with * are required
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button onclick="closeBulkWinnerModal()" class="btn-secondary">Cancel</button>
+                            <button onclick="addWinner()" class="btn-primary">
+                                <i class="fas fa-plus mr-2"></i>Add Winner
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Winner Certificate Preview Modal -->
+    <div id="winnerPreviewModal" class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-surface rounded-lg shadow-custom-xl max-w-5xl w-full max-h-[90vh] overflow-hidden">
+                <div class="p-6 border-b border-secondary-200">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-semibold text-text-primary">Winner Certificate Preview</h3>
+                            <p class="text-text-secondary text-sm mt-1">Preview certificates with actual winner data</p>
+                        </div>
+                        <button onclick="closeWinnerPreviewModal()" class="text-text-secondary hover:text-text-primary transition-fast">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <!-- Preview Navigation -->
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center space-x-4">
+                            <button onclick="previousPreview()" class="btn-secondary text-sm">
+                                <i class="fas fa-chevron-left mr-1"></i>Previous
+                            </button>
+                            <span id="previewInfo" class="text-sm text-text-secondary">Certificate 1 of 3</span>
+                            <button onclick="nextPreview()" class="btn-secondary text-sm">
+                                Next<i class="fas fa-chevron-right ml-1"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span id="currentWinnerInfo" class="text-sm font-medium text-text-primary"></span>
+                            <div id="currentCategoryBadge" class="px-2 py-1 rounded text-xs font-medium"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Certificate Preview Area -->
+                    <div class="text-center">
+                        <div class="bg-white border border-secondary-200 rounded-lg inline-block p-8 shadow-custom-md">
+                            <div id="winnerPreviewContent" class="relative">
+                                <!-- Preview content will be generated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-6 border-t border-secondary-200 bg-secondary-50">
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-text-secondary">
+                            High-resolution certificates with official seals and signatures
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button onclick="closeWinnerPreviewModal()" class="btn-secondary">Close</button>
+                            <button onclick="downloadCurrentPreview()" class="btn-secondary">
+                                <i class="fas fa-download mr-2"></i>Download This
+                            </button>
+                            <button onclick="downloadAllPreviews()" class="btn-primary">
+                                <i class="fas fa-download mr-2"></i>Download All
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Email Distribution Modal -->
+    <div id="emailDistributionModal" class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-surface rounded-lg shadow-custom-xl max-w-3xl w-full max-h-[90vh] overflow-hidden">
+                <div class="p-6 border-b border-secondary-200">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-semibold text-text-primary">Email Distribution</h3>
+                            <p class="text-text-secondary text-sm mt-1">Send certificates directly to winners</p>
+                        </div>
+                        <button onclick="closeEmailDistributionModal()" class="text-text-secondary hover:text-text-primary transition-fast">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="p-6 overflow-auto max-h-[70vh]">
+                    <div class="space-y-6">
+                        <!-- Email Template -->
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-3">Email Template</label>
+                            <div class="floating-label-group">
+                                <input type="text" id="emailSubject" class="floating-label-input" placeholder=" " value="🏆 Congratulations! Your Achievement Certificate">
+                                <label for="emailSubject" class="floating-label">Email Subject</label>
+                            </div>
+                            <div class="floating-label-group">
+                                <textarea id="emailMessage" class="floating-label-input h-32 resize-none" placeholder=" ">Dear [Winner Name],
+
+Congratulations on your outstanding achievement in the [Event Name]!
+
+We are pleased to present you with your official certificate recognizing your [Achievement Level] performance. This certificate commemorates your dedication, skill, and excellence in competition.
+
+Please find your personalized certificate attached to this email.
+
+Best regards,
+The Merito Team</textarea>
+                                <label for="emailMessage" class="floating-label">Email Message</label>
+                            </div>
+                        </div>
+                        
+                        <!-- Recipients List -->
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <label class="block text-sm font-medium text-text-primary">Recipients</label>
+                                <span class="text-sm text-text-secondary" id="recipientCount">0 recipients</span>
+                            </div>
+                            <div class="max-h-48 overflow-y-auto border border-secondary-200 rounded-lg">
+                                <div id="recipientsList" class="divide-y divide-secondary-200">
+                                    <!-- Recipients will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Send Options -->
+                        <div class="bg-secondary-50 rounded-lg p-4">
+                            <label class="flex items-center">
+                                <input type="checkbox" id="sendImmediately" class="h-4 w-4 text-primary" checked>
+                                <span class="ml-2 text-sm text-text-primary">Send immediately</span>
+                            </label>
+                            <p class="text-xs text-text-secondary mt-1">Emails will be sent one by one to avoid spam detection</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-6 border-t border-secondary-200 bg-secondary-50">
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-text-secondary">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            Certificates will be attached as high-quality PDF files
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button onclick="closeEmailDistributionModal()" class="btn-secondary">Cancel</button>
+                            <button onclick="sendWinnerEmails()" class="btn-primary">
+                                <i class="fas fa-paper-plane mr-2"></i>Send Certificates
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-surface border-t border-secondary-200 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="text-center text-text-secondary text-sm">
+                <p>&copy; 2025 Merito. All Rights Reserved.</p>
+                <div class="mt-2 space-x-4">
+                    <a href="javascript:void(0)" class="hover:text-primary transition-fast">Privacy Policy</a>
+                    <a href="javascript:void(0)" class="hover:text-primary transition-fast">Terms of Service</a>
+                    <a href="javascript:void(0)" class="hover:text-primary transition-fast">Support</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Global variables
+        let winners = [];
+        let currentPreviewIndex = 0;
+        let selectedTemplate = 'gold';
+        let selectedCategory = 'first';
+
+        // Mock winner data for demonstration
+        const mockWinners = [
+            {
+                id: 1,
+                name: 'Alex Thompson',
+                email: 'alex.thompson@university.edu',
+                category: 'first',
+                achievement: 'First Place - Innovation Excellence',
+                description: 'Outstanding innovation in AI-powered educational technology',
+                competition: 'Technology Innovation',
+                institution: 'Tech University'
+            },
+            {
+                id: 2,
+                name: 'Maria Rodriguez',
+                email: 'maria.rodriguez@college.edu',
+                category: 'second',
+                achievement: 'Runner-up - Creative Excellence',
+                description: 'Exceptional creativity in sustainable design solutions',
+                competition: 'Design Innovation',
+                institution: 'Design College'
+            },
+            {
+                id: 3,
+                name: 'James Wilson',
+                email: 'james.wilson@institute.edu',
+                category: 'participation',
+                achievement: 'Participation Award - Outstanding Effort',
+                description: 'Remarkable dedication and innovative approach',
+                competition: 'Technology Innovation',
+                institution: 'Innovation Institute'
+            }
+        ];
+
+        // Initialize with mock data
+        winners = mockWinners;
+
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Category selection
+        function selectCategory(category) {
+            selectedCategory = category;
+            
+            // Update category card styling
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.classList.remove('ring-2', 'ring-offset-2');
+            });
+            
+            const selectedCard = document.querySelector(`[onclick="selectCategory('${category}')"]`);
+            if (selectedCard) {
+                selectedCard.classList.add('ring-2', 'ring-offset-2');
+                
+                switch(category) {
+                    case 'first':
+                        selectedCard.classList.add('ring-yellow-400');
+                        break;
+                    case 'second':
+                        selectedCard.classList.add('ring-gray-400');
+                        break;
+                    case 'participation':
+                        selectedCard.classList.add('ring-orange-400');
+                        break;
+                }
+            }
+            
+            updateProgress(1);
+        }
+
+        // Premium template selection
+        function selectPremiumTemplate(template) {
+            selectedTemplate = template;
+            
+            // Update radio buttons
+            document.querySelectorAll('input[name="premiumTemplate"]').forEach(radio => {
+                radio.checked = radio.value === template;
+            });
+            
+            // Update template styling
+            document.querySelectorAll('.premium-template').forEach(option => {
+                option.classList.remove('border-warning', 'border-gray-400', 'border-orange-400', 'border-primary', 'bg-yellow-50', 'bg-gray-50', 'bg-orange-50', 'bg-primary-50');
+                option.classList.add('border-secondary-200');
+            });
+            
+            // Highlight selected template
+            const selectedOption = document.querySelector(`input[value="${template}"]`).closest('.premium-template');
+            selectedOption.classList.remove('border-secondary-200');
+            
+            switch(template) {
+                case 'gold':
+                    selectedOption.classList.add('border-warning', 'bg-yellow-50');
+                    break;
+                case 'silver':
+                    selectedOption.classList.add('border-gray-400', 'bg-gray-50');
+                    break;
+                case 'bronze':
+                    selectedOption.classList.add('border-orange-400', 'bg-orange-50');
+                    break;
+                case 'ceremonial':
+                    selectedOption.classList.add('border-primary', 'bg-primary-50');
+                    break;
+            }
+            
+            updateProgress(2);
+            enablePreviewAndGeneration();
+        }
+
+        // Open bulk winner modal
+        function openBulkWinnerModal() {
+            document.getElementById('bulkWinnerModal').classList.remove('hidden');
+        }
+
+        // Close bulk winner modal
+        function closeBulkWinnerModal() {
+            document.getElementById('bulkWinnerModal').classList.add('hidden');
+            document.getElementById('bulkWinnerForm').reset();
+        }
+
+        // Add winner
+        function addWinner() {
+            const form = document.getElementById('bulkWinnerForm');
+            const formData = new FormData(form);
+            
+            const winnerName = formData.get('winnerName') || document.getElementById('winnerName').value;
+            const winnerEmail = formData.get('winnerEmail') || document.getElementById('winnerEmail').value;
+            const winnerCategory = document.querySelector('input[name="winnerCategory"]:checked')?.value;
+            const achievementDescription = document.getElementById('achievementDescription').value;
+            const competitionCategory = document.getElementById('competitionCategory').value;
+            const institutionName = document.getElementById('institutionName').value;
+            
+            if (!winnerName || !winnerCategory) {
+                alert('Please fill in required fields: Winner Name and Achievement Category');
+                return;
+            }
+            
+            const newWinner = {
+                id: Date.now(),
+                name: winnerName,
+                email: winnerEmail,
+                category: winnerCategory,
+                achievement: getCategoryDisplayName(winnerCategory),
+                description: achievementDescription,
+                competition: competitionCategory,
+                institution: institutionName
+            };
+            
+            winners.push(newWinner);
+            updateWinnersDisplay();
+            closeBulkWinnerModal();
+            
+            // Show success message
+            showSuccessToast(`Winner "${winnerName}" added successfully!`);
+        }
+
+        // Get category display name
+        function getCategoryDisplayName(category) {
+            switch(category) {
+                case 'first': return 'First Place - Gold Achievement';
+                case 'second': return 'Runner-up - Silver Achievement';
+                case 'participation': return 'Participation Award - Bronze Achievement';
+                default: return 'Achievement Award';
+            }
+        }
+
+        // Update winners display
+        function updateWinnersDisplay() {
+            const winnersSection = document.getElementById('winnersListSection');
+            const emptyState = document.getElementById('emptyWinnersState');
+            const tableBody = document.getElementById('winnersTableBody');
+            
+            if (winners.length === 0) {
+                winnersSection.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            
+            winnersSection.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+            
+            // Update counts
+            const categoryCounts = winners.reduce((acc, winner) => {
+                acc[winner.category] = (acc[winner.category] || 0) + 1;
+                return acc;
+            }, {});
+            
+            document.getElementById('firstCount').textContent = categoryCounts.first || 0;
+            document.getElementById('secondCount').textContent = categoryCounts.second || 0;
+            document.getElementById('participationCount').textContent = categoryCounts.participation || 0;
+            document.getElementById('totalWinnersCount').textContent = winners.length;
+            
+            // Update table
+            tableBody.innerHTML = winners.map(winner => `
+                <tr>
+                    <td class="font-medium">${winner.name}</td>
+                    <td>${winner.achievement}</td>
+                    <td>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getCategoryBadgeClasses(winner.category)}">
+                            ${getCategoryIcon(winner.category)} ${winner.category.charAt(0).toUpperCase() + winner.category.slice(1)}
+                        </span>
+                    </td>
+                    <td>${winner.competition}</td>
+                    <td>
+                        <button onclick="editWinner(${winner.id})" class="text-primary hover:text-primary-700 mr-2">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button onclick="removeWinner(${winner.id})" class="text-error hover:text-error-600">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+            
+            enablePreviewAndGeneration();
+        }
+
+        // Get category badge classes
+        function getCategoryBadgeClasses(category) {
+            switch(category) {
+                case 'first': return 'bg-yellow-100 text-yellow-800';
+                case 'second': return 'bg-gray-100 text-gray-800';
+                case 'participation': return 'bg-orange-100 text-orange-800';
+                default: return 'bg-gray-100 text-gray-800';
+            }
+        }
+
+        // Get category icon
+        function getCategoryIcon(category) {
+            switch(category) {
+                case 'first': return '🥇';
+                case 'second': return '🥈';
+                case 'participation': return '🥉';
+                default: return '🏆';
+            }
+        }
+
+        // Remove winner
+        function removeWinner(winnerId) {
+            if (confirm('Are you sure you want to remove this winner?')) {
+                winners = winners.filter(winner => winner.id !== winnerId);
+                updateWinnersDisplay();
+                showSuccessToast('Winner removed successfully!');
+            }
+        }
+
+        // Clear all winners
+        function clearAllWinners() {
+            if (confirm('Are you sure you want to remove all winners?')) {
+                winners = [];
+                updateWinnersDisplay();
+                showSuccessToast('All winners cleared successfully!');
+            }
+        }
+
+        // Import winners from Excel
+        function importWinnersFromExcel() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.xlsx,.csv';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    // Simulate Excel import
+                    setTimeout(() => {
+                        // Add mock winners as if imported from Excel
+                        const importedWinners = [
+                            {
+                                id: Date.now() + 1,
+                                name: 'Emma Chen',
+                                email: 'emma.chen@university.edu',
+                                category: 'first',
+                                achievement: 'First Place - Innovation Excellence',
+                                description: 'Revolutionary approach to sustainable technology',
+                                competition: 'Green Innovation',
+                                institution: 'Environmental Tech University'
+                            },
+                            {
+                                id: Date.now() + 2,
+                                name: 'David Park',
+                                email: 'david.park@college.edu',
+                                category: 'second',
+                                achievement: 'Runner-up - Technical Excellence',
+                                description: 'Outstanding technical implementation and creativity',
+                                competition: 'Software Development',
+                                institution: 'Computer Science College'
+                            }
+                        ];
+                        
+                        winners = [...winners, ...importedWinners];
+                        updateWinnersDisplay();
+                        showSuccessToast(`Imported ${importedWinners.length} winners from Excel!`);
+                    }, 1000);
+                }
+            };
+            input.click();
+        }
+
+        // Handle signature upload
+        function handleSignatureUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                showSuccessToast('Digital signature uploaded successfully!');
+            }
+        }
+
+        // Handle seal upload
+        function handleSealUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                showSuccessToast('Official seal uploaded successfully!');
+            }
+        }
+
+        // Show winner preview
+        function showWinnerPreview() {
+            if (winners.length === 0) {
+                alert('Please add winners first.');
+                return;
+            }
+            
+            document.getElementById('winnerPreviewModal').classList.remove('hidden');
+            currentPreviewIndex = 0;
+            generateWinnerPreview();
+        }
+
+        // Close winner preview modal
+        function closeWinnerPreviewModal() {
+            document.getElementById('winnerPreviewModal').classList.add('hidden');
+        }
+
+        // Generate winner preview
+        function generateWinnerPreview() {
+            const winner = winners[currentPreviewIndex];
+            const previewContent = document.getElementById('winnerPreviewContent');
+            const eventName = document.getElementById('eventCompetition').value;
+            const organizer = document.getElementById('eventOrganizer').value;
+            const awardDate = document.getElementById('awardDate').value;
+            const signatory = document.getElementById('signature1Name').value;
+            const signatoryTitle = document.getElementById('signature1Title').value;
+            
+            // Update preview info
+            document.getElementById('previewInfo').textContent = `Certificate ${currentPreviewIndex + 1} of ${winners.length}`;
+            document.getElementById('currentWinnerInfo').textContent = winner.name;
+            
+            // Update category badge
+            const categoryBadge = document.getElementById('currentCategoryBadge');
+            categoryBadge.textContent = winner.category.charAt(0).toUpperCase() + winner.category.slice(1);
+            categoryBadge.className = `px-2 py-1 rounded text-xs font-medium ${getCategoryBadgeClasses(winner.category)}`;
+            
+            // Generate certificate preview based on template and category
+            const templateStyles = getTemplateStyles(selectedTemplate);
+            
+            previewContent.innerHTML = `
+                <div class="relative w-[600px] h-[420px] ${templateStyles.background} ${templateStyles.border} rounded-lg p-12">
+                    <div class="text-center h-full flex flex-col justify-between">
+                        <!-- Header -->
+                        <div>
+                            <div class="${templateStyles.decorativeElement} w-16 h-16 mx-auto mb-4"></div>
+                            <h2 class="text-4xl font-bold ${templateStyles.primaryText} mb-2">CERTIFICATE</h2>
+                            <p class="text-lg ${templateStyles.secondaryText} mb-2">OF ACHIEVEMENT</p>
+                            <div class="${templateStyles.accentLine} h-1 w-32 mx-auto"></div>
+                        </div>
+                        
+                        <!-- Content -->
+                        <div class="space-y-4">
+                            <p class="text-sm ${templateStyles.secondaryText}">This is to certify that</p>
+                            <h3 class="text-3xl font-bold ${templateStyles.primaryText} border-b-2 ${templateStyles.nameBorder} pb-2 mx-8">${winner.name}</h3>
+                            <p class="text-sm ${templateStyles.secondaryText}">has achieved</p>
+                            <p class="text-xl font-semibold ${templateStyles.achievementText}">${winner.achievement}</p>
+                            <p class="text-lg font-medium ${templateStyles.primaryText}">${eventName}</p>
+                            <p class="text-sm ${templateStyles.secondaryText} px-8 leading-relaxed">${winner.description}</p>
+                        </div>
+                        
+                        <!-- Footer -->
+                        <div class="flex justify-between items-end">
+                            <div class="text-left">
+                                <p class="text-sm ${templateStyles.secondaryText}">Date: ${new Date(awardDate).toLocaleDateString()}</p>
+                                <p class="text-sm ${templateStyles.secondaryText}">Certificate #: ${winner.category.toUpperCase()}-${String(winner.id).padStart(3, '0')}</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="w-24 h-12 ${templateStyles.sealArea} rounded border-2 ${templateStyles.sealBorder} mb-2 flex items-center justify-center">
+                                    <i class="fas fa-stamp ${templateStyles.sealIcon}"></i>
+                                </div>
+                                <p class="text-sm font-medium ${templateStyles.primaryText}">${signatory}</p>
+                                <div class="w-20 h-px ${templateStyles.signatureLine} mt-1 mb-1"></div>
+                                <p class="text-xs ${templateStyles.secondaryText}">${signatoryTitle}</p>
+                                <p class="text-xs ${templateStyles.secondaryText} mt-1">${organizer}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Template watermark -->
+                    <div class="absolute top-4 right-4 ${templateStyles.watermark} px-3 py-1 rounded text-xs font-bold">
+                        ${selectedTemplate.toUpperCase()}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Get template styles
+        function getTemplateStyles(template) {
+            switch(template) {
+                case 'gold':
+                    return {
+                        background: 'bg-gradient-to-br from-yellow-50 to-yellow-100',
+                        border: 'border-4 border-yellow-400',
+                        primaryText: 'text-yellow-800',
+                        secondaryText: 'text-yellow-600',
+                        achievementText: 'text-yellow-900',
+                        decorativeElement: 'bg-yellow-500 rounded-full flex items-center justify-center',
+                        accentLine: 'bg-yellow-400',
+                        nameBorder: 'border-yellow-400',
+                        sealArea: 'bg-yellow-100',
+                        sealBorder: 'border-yellow-400',
+                        sealIcon: 'text-yellow-600',
+                        signatureLine: 'bg-yellow-400',
+                        watermark: 'bg-yellow-500 text-white'
+                    };
+                case 'silver':
+                    return {
+                        background: 'bg-gradient-to-br from-gray-50 to-gray-100',
+                        border: 'border-4 border-gray-400',
+                        primaryText: 'text-gray-800',
+                        secondaryText: 'text-gray-600',
+                        achievementText: 'text-gray-900',
+                        decorativeElement: 'bg-gray-500 rounded-full flex items-center justify-center',
+                        accentLine: 'bg-gray-400',
+                        nameBorder: 'border-gray-400',
+                        sealArea: 'bg-gray-100',
+                        sealBorder: 'border-gray-400',
+                        sealIcon: 'text-gray-600',
+                        signatureLine: 'bg-gray-400',
+                        watermark: 'bg-gray-500 text-white'
+                    };
+                case 'bronze':
+                    return {
+                        background: 'bg-gradient-to-br from-orange-50 to-orange-100',
+                        border: 'border-4 border-orange-400',
+                        primaryText: 'text-orange-800',
+                        secondaryText: 'text-orange-600',
+                        achievementText: 'text-orange-900',
+                        decorativeElement: 'bg-orange-500 rounded-full flex items-center justify-center',
+                        accentLine: 'bg-orange-400',
+                        nameBorder: 'border-orange-400',
+                        sealArea: 'bg-orange-100',
+                        sealBorder: 'border-orange-400',
+                        sealIcon: 'text-orange-600',
+                        signatureLine: 'bg-orange-400',
+                        watermark: 'bg-orange-600 text-white'
+                    };
+                case 'ceremonial':
+                    return {
+                        background: 'bg-gradient-to-br from-blue-50 to-indigo-100',
+                        border: 'border-4 border-primary',
+                        primaryText: 'text-primary',
+                        secondaryText: 'text-blue-600',
+                        achievementText: 'text-primary',
+                        decorativeElement: 'bg-primary rounded-full flex items-center justify-center',
+                        accentLine: 'bg-primary',
+                        nameBorder: 'border-primary',
+                        sealArea: 'bg-blue-100',
+                        sealBorder: 'border-primary',
+                        sealIcon: 'text-primary',
+                        signatureLine: 'bg-primary',
+                        watermark: 'bg-primary text-white'
+                    };
+                default:
+                    return {
+                        background: 'bg-gradient-to-br from-blue-50 to-indigo-100',
+                        border: 'border-4 border-primary',
+                        primaryText: 'text-primary',
+                        secondaryText: 'text-blue-600',
+                        achievementText: 'text-primary',
+                        decorativeElement: 'bg-primary rounded-full flex items-center justify-center',
+                        accentLine: 'bg-primary',
+                        nameBorder: 'border-primary',
+                        sealArea: 'bg-blue-100',
+                        sealBorder: 'border-primary',
+                        sealIcon: 'text-primary',
+                        signatureLine: 'bg-primary',
+                        watermark: 'bg-primary text-white'
+                    };
+            }
+        }
+
+        // Previous preview
+        function previousPreview() {
+            if (currentPreviewIndex > 0) {
+                currentPreviewIndex--;
+                generateWinnerPreview();
+            }
+        }
+
+        // Next preview
+        function nextPreview() {
+            if (currentPreviewIndex < winners.length - 1) {
+                currentPreviewIndex++;
+                generateWinnerPreview();
+            }
+        }
+
+        // Generate winner certificates
+        function generateWinnerCertificates() {
+            if (winners.length === 0) {
+                alert('Please add winners first.');
+                return;
+            }
+            
+            // Show loading state
+            const generateBtn = document.getElementById('generateWinnerBtn');
+            const originalText = generateBtn.innerHTML;
+            generateBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Generating Winner Certificates...';
+            generateBtn.disabled = true;
+            
+            // Simulate certificate generation
+            setTimeout(() => {
+                updateProgress(4);
+                
+                // Show success message
+                showSuccessToast(`${winners.length} winner certificates generated successfully!`);
+                
+                // Reset button
+                generateBtn.innerHTML = '<i class="fas fa-download mr-2"></i>Download ZIP Package';
+                generateBtn.disabled = false;
+                generateBtn.onclick = downloadWinnerCertificates;
+                
+            }, 3000);
+        }
+
+        // Download winner certificates
+        function downloadWinnerCertificates() {
+            // Simulate ZIP download
+            const link = document.createElement('a');
+            link.href = '#';
+            link.download = `winner_certificates_${new Date().toISOString().split('T')[0]}.zip`;
+            link.click();
+            
+            showSuccessToast('Winner certificates ZIP download started!');
+        }
+
+        // Open email distribution modal
+        function openEmailDistributionModal() {
+            if (winners.length === 0) {
+                alert('Please add winners first.');
+                return;
+            }
+            
+            document.getElementById('emailDistributionModal').classList.remove('hidden');
+            populateRecipientsList();
+        }
+
+        // Close email distribution modal
+        function closeEmailDistributionModal() {
+            document.getElementById('emailDistributionModal').classList.add('hidden');
+        }
+
+        // Populate recipients list
+        function populateRecipientsList() {
+            const recipientsList = document.getElementById('recipientsList');
+            const recipientCount = document.getElementById('recipientCount');
+            
+            const winnersWithEmails = winners.filter(winner => winner.email);
+            recipientCount.textContent = `${winnersWithEmails.length} recipients`;
+            
+            recipientsList.innerHTML = winnersWithEmails.map(winner => `
+                <div class="flex items-center justify-between p-3">
+                    <div class="flex items-center">
+                        <input type="checkbox" checked class="h-4 w-4 text-primary mr-3">
+                        <div>
+                            <p class="font-medium text-text-primary">${winner.name}</p>
+                            <p class="text-sm text-text-secondary">${winner.email}</p>
+                        </div>
+                    </div>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getCategoryBadgeClasses(winner.category)}">
+                        ${getCategoryIcon(winner.category)} ${winner.category}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        // Send winner emails
+        function sendWinnerEmails() {
+            const winnersWithEmails = winners.filter(winner => winner.email);
+            
+            if (winnersWithEmails.length === 0) {
+                alert('No winners have email addresses provided.');
+                return;
+            }
+            
+            // Show loading state
+            const sendBtn = document.querySelector('#emailDistributionModal .btn-primary');
+            const originalText = sendBtn.innerHTML;
+            sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Sending Emails...';
+            sendBtn.disabled = true;
+            
+            // Simulate email sending
+            setTimeout(() => {
+                closeEmailDistributionModal();
+                showSuccessToast(`${winnersWithEmails.length} winner certificates sent successfully!`);
+                
+                // Reset button
+                sendBtn.innerHTML = originalText;
+                sendBtn.disabled = false;
+            }, 2000);
+        }
+
+        // Enable preview and generation
+        function enablePreviewAndGeneration() {
+            const hasWinners = winners.length > 0;
+            const hasTemplate = selectedTemplate !== null;
+            
+            document.getElementById('previewWinnerBtn').disabled = !hasWinners || !hasTemplate;
+            document.getElementById('generateWinnerBtn').disabled = !hasWinners || !hasTemplate;
+            document.getElementById('emailDistributeBtn').disabled = !hasWinners || !hasTemplate;
+        }
+
+        // Update progress
+        function updateProgress(step) {
+            const progressBars = ['progress1', 'progress2', 'progress3'];
+            const steps = ['step1', 'step2', 'step3', 'step4'];
+            
+            // Update progress bars with warning color
+            progressBars.forEach((progressId, index) => {
+                const progress = document.getElementById(progressId);
+                if (index < step) {
+                    progress.style.width = '100%';
+                } else {
+                    progress.style.width = '0%';
+                }
+            });
+            
+            // Update step indicators
+            steps.forEach((stepId, index) => {
+                const stepElement = document.getElementById(stepId);
+                const stepText = stepElement.nextElementSibling;
+                
+                if (index < step) {
+                    stepElement.classList.remove('bg-secondary-200', 'text-text-secondary');
+                    stepElement.classList.add('bg-success', 'text-white');
+                    stepElement.innerHTML = '<i class="fas fa-check text-xs"></i>';
+                    stepText.classList.remove('text-text-secondary');
+                    stepText.classList.add('text-text-primary', 'font-medium');
+                } else if (index === step) {
+                    stepElement.classList.remove('bg-secondary-200', 'text-text-secondary', 'bg-success');
+                    stepElement.classList.add('bg-warning', 'text-white');
+                    stepElement.textContent = index + 1;
+                    stepText.classList.remove('text-text-secondary');
+                    stepText.classList.add('text-text-primary', 'font-medium');
+                } else {
+                    stepElement.classList.remove('bg-warning', 'text-white', 'bg-success');
+                    stepElement.classList.add('bg-secondary-200', 'text-text-secondary');
+                    stepElement.textContent = index + 1;
+                    stepText.classList.remove('text-text-primary', 'font-medium');
+                    stepText.classList.add('text-text-secondary');
+                }
+            });
+        }
+
+        // Show success toast
+        function showSuccessToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed top-4 right-4 bg-success text-white px-6 py-4 rounded-lg shadow-lg z-50 toast';
+            toast.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-check-circle mr-3"></i>
+                    <p>${message}</p>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Animate in
+            setTimeout(() => toast.classList.add('show'), 100);
+            
+            // Auto-remove after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Download current preview
+        function downloadCurrentPreview() {
+            const winner = winners[currentPreviewIndex];
+            showSuccessToast(`Certificate for ${winner.name} downloaded!`);
+        }
+
+        // Download all previews
+        function downloadAllPreviews() {
+            showSuccessToast(`All ${winners.length} winner certificates downloaded!`);
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default template
+            selectPremiumTemplate('gold');
+            
+            // Update display with initial data
+            updateWinnersDisplay();
+            
+            // Initial progress
+            updateProgress(0);
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

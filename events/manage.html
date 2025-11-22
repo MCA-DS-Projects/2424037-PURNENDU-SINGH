@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Event Management · Merito{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <div class="lg:col-span-2 space-y-6">
+        <div class="bg-surface border border-secondary-200 rounded-lg shadow-custom-md p-6">
+            <h2 class="text-2xl font-semibold text-text-primary mb-2">Published Event</h2>
+            <p class="text-text-secondary text-sm mb-6">Students see this card inside their dashboard.</p>
+
+            {% if event %}
+                <div class="space-y-3">
+                    <h3 class="text-xl font-semibold text-text-primary">{{ event.title }}</h3>
+                    <p class="text-text-secondary">{{ event.description }}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 border border-secondary-200 rounded-lg">
+                            <p class="text-xs uppercase text-text-secondary tracking-widest">Date & Time</p>
+                            <p class="text-lg font-medium text-text-primary">{{ event.date }} · {{ event.time }}</p>
+                        </div>
+                        <div class="p-4 border border-secondary-200 rounded-lg">
+                            <p class="text-xs uppercase text-text-secondary tracking-widest">Venue</p>
+                            <p class="text-lg font-medium text-text-primary">{{ event.location }}</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-4 items-center mt-4">
+                        <a href="{{ event.registration_link }}" target="_blank" class="btn-primary">
+                            <i class="fas fa-link mr-2"></i>Registration Form
+                        </a>
+                        {% if event.registration_qr %}
+                            <div class="flex items-center space-x-3">
+                                <img src="{{ url_for('static', filename=event.registration_qr) }}" alt="QR" class="h-24 w-24 rounded-lg border border-secondary-200">
+                                <div>
+                                    <p class="text-sm text-text-secondary">QR code students can scan during announcements.</p>
+                                    <p class="text-xs text-text-secondary">Updated {{ event.updated_at.strftime("%d %b %Y %H:%M") if event.updated_at else '' }}</p>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            {% else %}
+                <div class="p-6 border border-dashed border-secondary-300 rounded-lg text-center text-text-secondary">
+                    No event has been published yet.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="bg-surface border border-secondary-200 rounded-lg shadow-custom-lg p-6">
+        <h2 class="text-2xl font-semibold text-text-primary mb-4">Update Event</h2>
+        {% if is_admin %}
+            <form method="POST" class="space-y-4">
+                <div class="floating-label-group">
+                    <input type="text" name="title" id="title" class="floating-label-input" placeholder=" " value="{{ event.title if event else '' }}" required>
+                    <label class="floating-label" for="title">Event Name</label>
+                </div>
+                <div class="floating-label-group">
+                    <textarea name="description" id="description" class="floating-label-input min-h-[120px]" placeholder=" " required>{{ event.description if event else '' }}</textarea>
+                    <label class="floating-label" for="description">Short Description</label>
+                </div>
+                <div class="floating-label-group">
+                    <input type="date" name="date" id="date" class="floating-label-input" placeholder=" " value="{{ event.date if event else '' }}" required>
+                    <label class="floating-label" for="date">Event Date</label>
+                </div>
+                <div class="floating-label-group">
+                    <input type="time" name="time" id="time" class="floating-label-input" placeholder=" " value="{{ event.time if event else '' }}" required>
+                    <label class="floating-label" for="time">Event Time</label>
+                </div>
+                <div class="floating-label-group">
+                    <input type="text" name="location" id="location" class="floating-label-input" placeholder=" " value="{{ event.location if event else '' }}" required>
+                    <label class="floating-label" for="location">Location</label>
+                </div>
+                <div class="floating-label-group">
+                    <input type="url" name="registration_link" id="registration_link" class="floating-label-input" placeholder=" " value="{{ event.registration_link if event else '' }}" required>
+                    <label class="floating-label" for="registration_link">Registration Link</label>
+                </div>
+                <button class="btn-primary w-full">
+                    <i class="fas fa-upload mr-2"></i>
+                    Publish / Update
+                </button>
+            </form>
+        {% else %}
+            <div class="p-4 border border-dashed border-secondary-300 rounded-lg text-text-secondary text-sm">
+                Only administrators can update the event. Reach out to your coordinator if details are incorrect.
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+

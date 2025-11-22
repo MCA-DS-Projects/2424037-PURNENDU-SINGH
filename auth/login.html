@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Sign In · Merito{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <div class="bg-surface rounded-lg shadow-custom-lg border border-secondary-200 p-6 md:p-8">
+        <div class="text-center mb-8">
+            <div class="w-16 h-16 rounded-full bg-primary-50 text-primary flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-lock text-2xl"></i>
+            </div>
+            <h2 class="text-3xl font-semibold text-text-primary">Welcome back</h2>
+            <p class="text-text-secondary mt-2">Sign in with your Merito account</p>
+        </div>
+
+        <form method="POST" class="space-y-6">
+            <div class="floating-label-group">
+                <input type="email" name="email" id="email" class="floating-label-input" placeholder=" " required>
+                <label class="floating-label" for="email">Email address</label>
+            </div>
+
+            <div class="floating-label-group">
+                <input type="password" name="password" id="password" class="floating-label-input" placeholder=" " required>
+                <label class="floating-label" for="password">Password</label>
+            </div>
+
+            <button type="submit" class="w-full btn-primary flex items-center justify-center">
+                <i class="fas fa-sign-in-alt mr-2"></i>
+                Sign In
+            </button>
+        </form>
+
+        <p class="text-center text-text-secondary text-sm mt-6">
+            Don't have an account?
+            <a href="{{ url_for('register') }}" class="text-primary font-medium">Create one now</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+

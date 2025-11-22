@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template Customization - Merito</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fmerito7258back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background min-h-screen">
+    <!-- Header Navigation -->
+    <header class="bg-surface shadow-custom-sm border-b border-secondary-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <svg class="h-8 w-8 text-primary" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L3 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-13-5z"/>
+                            <path d="M14 16l-2-2-1.41 1.41L14 18.83l6-6L18.59 11.41 14 16z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-semibold text-text-primary">Merito</h1>
+                        <p class="text-xs text-text-secondary">Event Management Platform</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="admin_dashboard.html" class="text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                    </a>
+                    <a href="event_management.html" class="text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-calendar-alt mr-2"></i>Events
+                    </a>
+                    <a href="certificate_generator.html" class="text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-certificate mr-2"></i>Certificates
+                    </a>
+                    <a href="template_customization.html" class="text-primary font-medium transition-fast">
+                        <i class="fas fa-palette mr-2"></i>Templates
+                    </a>
+                </nav>
+
+                <!-- User Profile & Actions -->
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <button type="button" class="text-text-secondary hover:text-primary transition-fast" onclick="toggleNotifications()">
+                            <i class="fas fa-bell text-lg"></i>
+                            <span class="absolute -top-1 -right-1 bg-error text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1606287b7-1762248867111.png" 
+                             alt="Admin profile picture" 
+                             class="h-8 w-8 rounded-full object-cover"
+                             onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                        <span class="text-sm font-medium text-text-primary">Dr. Sarah Johnson</span>
+                        <button type="button" class="text-text-secondary hover:text-primary transition-fast" onclick="toggleUserMenu()">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button type="button" class="text-text-secondary hover:text-primary transition-fast" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4">
+                <div class="space-y-2">
+                    <a href="admin_dashboard.html" class="block px-3 py-2 text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                    </a>
+                    <a href="event_management.html" class="block px-3 py-2 text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-calendar-alt mr-2"></i>Events
+                    </a>
+                    <a href="certificate_generator.html" class="block px-3 py-2 text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-certificate mr-2"></i>Certificates
+                    </a>
+                    <a href="template_customization.html" class="block px-3 py-2 text-primary font-medium transition-fast">
+                        <i class="fas fa-palette mr-2"></i>Templates
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+        <!-- Header Section -->
+        <div class="bg-surface shadow-custom-sm border-b border-secondary-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <h2 class="text-3xl font-bold text-text-primary mb-2">Template Customization</h2>
+                        <p class="text-text-secondary">Design and customize certificate templates to match your institution's branding</p>
+                    </div>
+                    <div class="mt-4 sm:mt-0 flex space-x-3">
+                        <button onclick="createNewTemplate()" class="btn-primary">
+                            <i class="fas fa-plus mr-2"></i>New Template
+                        </button>
+                        <button onclick="uploadTemplate()" class="btn-secondary">
+                            <i class="fas fa-upload mr-2"></i>Upload Template
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Template Workspace -->
+        <div class="max-w-full mx-auto p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 h-screen">
+            <!-- Template Selection Panel -->
+            <div class="lg:col-span-3 bg-surface rounded-lg shadow-custom-md border border-secondary-200 overflow-hidden">
+                <div class="p-4 border-b border-secondary-200">
+                    <h3 class="text-lg font-semibold text-text-primary mb-3">Template Library</h3>
+                    <div class="relative">
+                        <input type="text" 
+                               placeholder="Search templates..." 
+                               class="w-full pl-10 pr-4 py-2 border border-secondary-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                               onkeyup="filterTemplates(this.value)">
+                        <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-text-secondary"></i>
+                    </div>
+                </div>
+                
+                <div class="p-4 max-h-96 overflow-y-auto">
+                    <div class="space-y-4" id="templateList">
+                        <!-- Default Template -->
+                        <div class="template-card group cursor-pointer border border-secondary-200 rounded-lg p-3 hover:border-primary-300 hover:shadow-custom-md transition-all duration-300 bg-primary-50" data-template="university-standard" onclick="selectTemplate('university-standard')">
+                            <div class="aspect-[4/3] bg-gradient-to-br from-primary-100 to-primary-200 rounded-lg mb-2 flex items-center justify-center">
+                                <i class="fas fa-certificate text-primary text-2xl"></i>
+                            </div>
+                            <h4 class="font-semibold text-sm text-text-primary">University Standard</h4>
+                            <p class="text-xs text-text-secondary">8.5" × 11" • Used 156 times</p>
+                            <div class="flex justify-between items-center mt-2">
+                                <span class="text-xs bg-success text-white px-2 py-1 rounded">Active</span>
+                                <div class="flex space-x-1">
+                                    <button class="text-text-secondary hover:text-primary text-xs" onclick="event.stopPropagation(); duplicateTemplate('university-standard')">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Professional Template -->
+                        <div class="template-card group cursor-pointer border border-secondary-200 rounded-lg p-3 hover:border-primary-300 hover:shadow-custom-md transition-all duration-300" data-template="professional-gold" onclick="selectTemplate('professional-gold')">
+                            <div class="aspect-[4/3] bg-gradient-to-br from-warning-100 to-warning-200 rounded-lg mb-2 flex items-center justify-center">
+                                <i class="fas fa-award text-warning text-2xl"></i>
+                            </div>
+                            <h4 class="font-semibold text-sm text-text-primary">Professional Gold</h4>
+                            <p class="text-xs text-text-secondary">11" × 8.5" • Used 89 times</p>
+                            <div class="flex justify-between items-center mt-2">
+                                <span class="text-xs bg-text-secondary text-white px-2 py-1 rounded">Draft</span>
+                                <div class="flex space-x-1">
+                                    <button class="text-text-secondary hover:text-primary text-xs" onclick="event.stopPropagation(); duplicateTemplate('professional-gold')">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                    <button class="text-text-secondary hover:text-error text-xs" onclick="event.stopPropagation(); deleteTemplate('professional-gold')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Achievement Template -->
+                        <div class="template-card group cursor-pointer border border-secondary-200 rounded-lg p-3 hover:border-primary-300 hover:shadow-custom-md transition-all duration-300" data-template="achievement-blue" onclick="selectTemplate('achievement-blue')">
+                            <div class="aspect-[4/3] bg-gradient-to-br from-accent-100 to-accent-200 rounded-lg mb-2 flex items-center justify-center">
+                                <i class="fas fa-trophy text-accent text-2xl"></i>
+                            </div>
+                            <h4 class="font-semibold text-sm text-text-primary">Achievement Blue</h4>
+                            <p class="text-xs text-text-secondary">8.5" × 11" • Used 234 times</p>
+                            <div class="flex justify-between items-center mt-2">
+                                <span class="text-xs bg-success text-white px-2 py-1 rounded">Active</span>
+                                <div class="flex space-x-1">
+                                    <button class="text-text-secondary hover:text-primary text-xs" onclick="event.stopPropagation(); duplicateTemplate('achievement-blue')">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Custom Template -->
+                        <div class="template-card group cursor-pointer border border-secondary-200 rounded-lg p-3 hover:border-primary-300 hover:shadow-custom-md transition-all duration-300" data-template="custom-elegant" onclick="selectTemplate('custom-elegant')">
+                            <div class="aspect-[4/3] bg-gradient-to-br from-secondary-100 to-secondary-200 rounded-lg mb-2 flex items-center justify-center">
+                                <i class="fas fa-star text-secondary text-2xl"></i>
+                            </div>
+                            <h4 class="font-semibold text-sm text-text-primary">Elegant Custom</h4>
+                            <p class="text-xs text-text-secondary">11" × 8.5" • Used 45 times</p>
+                            <div class="flex justify-between items-center mt-2">
+                                <span class="text-xs bg-accent text-white px-2 py-1 rounded">Custom</span>
+                                <div class="flex space-x-1">
+                                    <button class="text-text-secondary hover:text-primary text-xs" onclick="event.stopPropagation(); duplicateTemplate('custom-elegant')">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                    <button class="text-text-secondary hover:text-error text-xs" onclick="event.stopPropagation(); deleteTemplate('custom-elegant')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template Editor Workspace -->
+            <div class="lg:col-span-6 bg-surface rounded-lg shadow-custom-md border border-secondary-200 overflow-hidden">
+                <div class="p-4 border-b border-secondary-200 flex justify-between items-center">
+                    <div>
+                        <h3 class="text-lg font-semibold text-text-primary">Template Editor</h3>
+                        <p class="text-sm text-text-secondary">University Standard Template</p>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button onclick="undoAction()" class="p-2 text-text-secondary hover:text-primary transition-fast" title="Undo">
+                            <i class="fas fa-undo"></i>
+                        </button>
+                        <button onclick="redoAction()" class="p-2 text-text-secondary hover:text-primary transition-fast" title="Redo">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                        <button onclick="zoomOut()" class="p-2 text-text-secondary hover:text-primary transition-fast" title="Zoom Out">
+                            <i class="fas fa-search-minus"></i>
+                        </button>
+                        <span class="flex items-center text-sm text-text-secondary">100%</span>
+                        <button onclick="zoomIn()" class="p-2 text-text-secondary hover:text-primary transition-fast" title="Zoom In">
+                            <i class="fas fa-search-plus"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Canvas Area -->
+                <div class="relative bg-secondary-50 flex items-center justify-center" style="height: calc(100vh - 240px);">
+                    <div id="templateCanvas" class="relative bg-white shadow-custom-lg" style="width: 680px; height: 480px; transform: scale(0.8);">
+                        <!-- Template Background -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-primary-50 to-primary-100 border-4 border-primary-200">
+                            
+                            <!-- Institution Logo Area -->
+                            <div class="absolute top-6 left-6 w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-md cursor-move" 
+                                 id="logoArea" 
+                                 onmousedown="startDrag(event, 'logoArea')"
+                                 onclick="selectElement('logoArea')">
+                                <i class="fas fa-university text-primary text-xl"></i>
+                                <div class="absolute -inset-2 border-2 border-primary border-dashed rounded-full opacity-0" id="logoArea-outline"></div>
+                            </div>
+
+                            <!-- Title Text -->
+                            <div class="absolute top-20 left-1/2 transform -translate-x-1/2 cursor-move text-center" 
+                                 id="titleText" 
+                                 onmousedown="startDrag(event, 'titleText')"
+                                 onclick="selectElement('titleText')">
+                                <h1 class="text-3xl font-bold text-text-primary" style="font-family: serif;">Certificate of Achievement</h1>
+                                <div class="absolute -inset-2 border-2 border-primary border-dashed opacity-0" id="titleText-outline"></div>
+                            </div>
+
+                            <!-- Recipient Name -->
+                            <div class="absolute top-40 left-1/2 transform -translate-x-1/2 cursor-move text-center" 
+                                 id="recipientName" 
+                                 onmousedown="startDrag(event, 'recipientName')"
+                                 onclick="selectElement('recipientName')">
+                                <p class="text-lg text-text-secondary mb-2">This certificate is presented to</p>
+                                <h2 class="text-4xl font-bold text-primary border-b-2 border-primary pb-2" style="font-family: cursive;">John Doe</h2>
+                                <div class="absolute -inset-4 border-2 border-primary border-dashed opacity-0" id="recipientName-outline"></div>
+                            </div>
+
+                            <!-- Achievement Description -->
+                            <div class="absolute top-64 left-1/2 transform -translate-x-1/2 cursor-move text-center max-w-md" 
+                                 id="achievementText" 
+                                 onmousedown="startDrag(event, 'achievementText')"
+                                 onclick="selectElement('achievementText')">
+                                <p class="text-lg text-text-primary">for successfully completing the</p>
+                                <h3 class="text-2xl font-semibold text-accent mt-2">Advanced Web Development Course</h3>
+                                <p class="text-base text-text-secondary mt-2">with excellence and dedication</p>
+                                <div class="absolute -inset-4 border-2 border-primary border-dashed opacity-0" id="achievementText-outline"></div>
+                            </div>
+
+                            <!-- Date and Signature Area -->
+                            <div class="absolute bottom-16 left-12 cursor-move" 
+                                 id="dateArea" 
+                                 onmousedown="startDrag(event, 'dateArea')"
+                                 onclick="selectElement('dateArea')">
+                                <div class="text-center">
+                                    <div class="border-b border-text-secondary w-32 mb-1"></div>
+                                    <p class="text-sm text-text-secondary">Date</p>
+                                    <p class="text-base text-text-primary font-medium">November 12, 2025</p>
+                                </div>
+                                <div class="absolute -inset-2 border-2 border-primary border-dashed opacity-0" id="dateArea-outline"></div>
+                            </div>
+
+                            <div class="absolute bottom-16 right-12 cursor-move" 
+                                 id="signatureArea" 
+                                 onmousedown="startDrag(event, 'signatureArea')"
+                                 onclick="selectElement('signatureArea')">
+                                <div class="text-center">
+                                    <div class="border-b border-text-secondary w-32 mb-1"></div>
+                                    <p class="text-sm text-text-secondary">Signature</p>
+                                    <p class="text-base text-text-primary font-medium">Dr. Sarah Johnson</p>
+                                </div>
+                                <div class="absolute -inset-2 border-2 border-primary border-dashed opacity-0" id="signatureArea-outline"></div>
+                            </div>
+
+                            <!-- Decorative Elements -->
+                            <div class="absolute top-4 right-4 w-8 h-8 rounded-full bg-warning opacity-20"></div>
+                            <div class="absolute bottom-4 left-4 w-6 h-6 rounded-full bg-success opacity-20"></div>
+                        </div>
+
+                        <!-- Coordinate Grid Overlay (Hidden by default) -->
+                        <div id="gridOverlay" class="absolute inset-0 pointer-events-none opacity-0" style="background-image: linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px); background-size: 20px 20px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Properties Panel -->
+            <div class="lg:col-span-3 bg-surface rounded-lg shadow-custom-md border border-secondary-200 overflow-hidden">
+                <div class="p-4 border-b border-secondary-200">
+                    <h3 class="text-lg font-semibold text-text-primary">Properties</h3>
+                    <p class="text-sm text-text-secondary">Customize selected element</p>
+                </div>
+                
+                <div class="p-4 space-y-6 max-h-96 overflow-y-auto">
+                    <!-- Element Selection Info -->
+                    <div id="elementInfo" class="text-center text-text-secondary py-4">
+                        <i class="fas fa-mouse-pointer text-2xl mb-2"></i>
+                        <p class="text-sm">Click on any element to customize</p>
+                    </div>
+
+                    <!-- Text Properties (Hidden by default) -->
+                    <div id="textProperties" class="space-y-4 hidden">
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-2">Font Family</label>
+                            <select class="w-full p-2 border border-secondary-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" onchange="updateElementStyle('fontFamily', this.value)">
+                                <option value="serif">Serif (Times)</option>
+                                <option value="sans-serif">Sans-serif (Arial)</option>
+                                <option value="cursive">Cursive (Script)</option>
+                                <option value="monospace">Monospace</option>
+                                <option value="fantasy">Fantasy</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-2">Font Size</label>
+                            <input type="range" min="12" max="72" value="24" class="w-full" onchange="updateElementStyle('fontSize', this.value + 'px')">
+                            <div class="flex justify-between text-xs text-text-secondary">
+                                <span>12px</span>
+                                <span>72px</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-2">Text Color</label>
+                            <div class="flex space-x-2">
+                                <input type="color" value="#1f2937" class="w-12 h-8 rounded border border-secondary-200" onchange="updateElementStyle('color', this.value)">
+                                <input type="text" value="#1f2937" class="flex-1 p-2 border border-secondary-200 rounded-lg text-sm" onchange="updateElementStyle('color', this.value)">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-2">Text Alignment</label>
+                            <div class="flex space-x-1">
+                                <button class="flex-1 p-2 border border-secondary-200 rounded-lg hover:bg-primary-50 text-sm" onclick="updateElementStyle('textAlign', 'left')">
+                                    <i class="fas fa-align-left"></i>
+                                </button>
+                                <button class="flex-1 p-2 border border-secondary-200 rounded-lg hover:bg-primary-50 text-sm" onclick="updateElementStyle('textAlign', 'center')">
+                                    <i class="fas fa-align-center"></i>
+                                </button>
+                                <button class="flex-1 p-2 border border-secondary-200 rounded-lg hover:bg-primary-50 text-sm" onclick="updateElementStyle('textAlign', 'right')">
+                                    <i class="fas fa-align-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-2">Text Content</label>
+                            <textarea class="w-full p-2 border border-secondary-200 rounded-lg resize-none text-sm" rows="3" placeholder="Enter text content..." onchange="updateElementContent(this.value)"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Position Properties -->
+                    <div id="positionProperties" class="space-y-4 hidden">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-1">X Position</label>
+                                <input type="number" class="w-full p-2 border border-secondary-200 rounded-lg text-sm" placeholder="0" onchange="updateElementPosition('left', this.value + 'px')">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-1">Y Position</label>
+                                <input type="number" class="w-full p-2 border border-secondary-200 rounded-lg text-sm" placeholder="0" onchange="updateElementPosition('top', this.value + 'px')">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Background Properties -->
+                    <div id="backgroundProperties" class="space-y-4 hidden">
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-2">Background</label>
+                            <button class="w-full p-3 border border-secondary-200 rounded-lg hover:bg-primary-50 text-sm text-left" onclick="uploadBackgroundImage()">
+                                <i class="fas fa-image mr-2"></i>Upload Background Image
+                            </button>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-2">Border Style</label>
+                            <select class="w-full p-2 border border-secondary-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm" onchange="updateBorderStyle(this.value)">
+                                <option value="none">No Border</option>
+                                <option value="solid">Solid Border</option>
+                                <option value="dashed">Dashed Border</option>
+                                <option value="dotted">Dotted Border</option>
+                                <option value="double">Double Border</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Logo Properties -->
+                    <div id="logoProperties" class="space-y-4 hidden">
+                        <div>
+                            <button class="w-full p-3 border border-secondary-200 rounded-lg hover:bg-primary-50 text-sm" onclick="uploadLogo()">
+                                <i class="fas fa-upload mr-2"></i>Upload Logo
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-1">Width</label>
+                                <input type="number" class="w-full p-2 border border-secondary-200 rounded-lg text-sm" placeholder="64" onchange="updateElementStyle('width', this.value + 'px')">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-1">Height</label>
+                                <input type="number" class="w-full p-2 border border-secondary-200 rounded-lg text-sm" placeholder="64" onchange="updateElementStyle('height', this.value + 'px')">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="p-4 border-t border-secondary-200 space-y-3">
+                    <button onclick="toggleGrid()" class="w-full btn-secondary text-sm">
+                        <i class="fas fa-th mr-2"></i>Toggle Grid
+                    </button>
+                    <button onclick="previewTemplate()" class="w-full btn-primary text-sm">
+                        <i class="fas fa-eye mr-2"></i>Preview Template
+                    </button>
+                    <button onclick="saveTemplate()" class="w-full btn-success text-sm">
+                        <i class="fas fa-save mr-2"></i>Save Template
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface border-t border-secondary-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="text-center text-text-secondary text-sm">
+                <p>&copy; 2025 Merito. All Rights Reserved.</p>
+                <div class="mt-2 space-x-4">
+                    <a href="javascript:void(0)" class="hover:text-primary transition-fast">Privacy Policy</a>
+                    <a href="javascript:void(0)" class="hover:text-primary transition-fast">Terms of Service</a>
+                    <a href="javascript:void(0)" class="hover:text-primary transition-fast">Support</a>
+                    <a href="user_login.html" class="hover:text-primary transition-fast">Logout</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Confirmation Dialogs -->
+    <div id="deleteConfirmDialog" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-surface rounded-lg shadow-custom-lg p-6 max-w-md mx-4">
+            <div class="flex items-center mb-4">
+                <i class="fas fa-exclamation-triangle text-error text-xl mr-3"></i>
+                <h3 class="text-lg font-semibold text-text-primary">Delete Template</h3>
+            </div>
+            <p class="text-text-secondary mb-6">Are you sure you want to delete this template? This action cannot be undone.</p>
+            <div class="flex space-x-3">
+                <button onclick="closeDeleteDialog()" class="flex-1 btn-secondary">Cancel</button>
+                <button onclick="confirmDelete()" class="flex-1 btn-error">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedElement = null;
+        let dragElement = null;
+        let dragOffset = { x: 0, y: 0 };
+        let templateToDelete = null;
+        let undoStack = [];
+        let redoStack = [];
+
+        // Template selection
+        function selectTemplate(templateId) {
+            // Remove previous selection
+            document.querySelectorAll('.template-card').forEach(card => {
+                card.classList.remove('bg-primary-50', 'border-primary-300');
+            });
+            
+            // Add selection to clicked template
+            const selectedCard = document.querySelector(`[data-template="${templateId}"]`);
+            selectedCard.classList.add('bg-primary-50', 'border-primary-300');
+            
+            // Load template content (placeholder)
+            console.log('Loading template:', templateId);
+        }
+
+        // Element selection and highlighting
+        function selectElement(elementId) {
+            // Hide all outlines
+            document.querySelectorAll('[id$="-outline"]').forEach(outline => {
+                outline.classList.add('opacity-0');
+            });
+            
+            // Show selected element outline
+            const outline = document.getElementById(elementId + '-outline');
+            if (outline) {
+                outline.classList.remove('opacity-0');
+            }
+            
+            selectedElement = elementId;
+            showProperties(elementId);
+        }
+
+        // Show appropriate properties panel
+        function showProperties(elementId) {
+            // Hide all property panels
+            document.getElementById('elementInfo').classList.add('hidden');
+            document.getElementById('textProperties').classList.add('hidden');
+            document.getElementById('positionProperties').classList.add('hidden');
+            document.getElementById('backgroundProperties').classList.add('hidden');
+            document.getElementById('logoProperties').classList.add('hidden');
+            
+            // Show relevant panels based on element type
+            if (elementId === 'logoArea') {
+                document.getElementById('logoProperties').classList.remove('hidden');
+                document.getElementById('positionProperties').classList.remove('hidden');
+            } else if (elementId === 'templateCanvas') {
+                document.getElementById('backgroundProperties').classList.remove('hidden');
+            } else {
+                document.getElementById('textProperties').classList.remove('hidden');
+                document.getElementById('positionProperties').classList.remove('hidden');
+            }
+        }
+
+        // Drag and drop functionality
+        function startDrag(event, elementId) {
+            event.preventDefault();
+            dragElement = document.getElementById(elementId);
+            const rect = dragElement.getBoundingClientRect();
+            const canvasRect = document.getElementById('templateCanvas').getBoundingClientRect();
+            
+            dragOffset.x = event.clientX - rect.left;
+            dragOffset.y = event.clientY - rect.top;
+            
+            document.addEventListener('mousemove', handleDrag);
+            document.addEventListener('mouseup', stopDrag);
+            
+            selectElement(elementId);
+        }
+
+        function handleDrag(event) {
+            if (!dragElement) return;
+            
+            const canvasRect = document.getElementById('templateCanvas').getBoundingClientRect();
+            const newX = event.clientX - canvasRect.left - dragOffset.x;
+            const newY = event.clientY - canvasRect.top - dragOffset.y;
+            
+            dragElement.style.left = Math.max(0, Math.min(newX, canvasRect.width - dragElement.offsetWidth)) + 'px';
+            dragElement.style.top = Math.max(0, Math.min(newY, canvasRect.height - dragElement.offsetHeight)) + 'px';
+        }
+
+        function stopDrag() {
+            dragElement = null;
+            document.removeEventListener('mousemove', handleDrag);
+            document.removeEventListener('mouseup', stopDrag);
+        }
+
+        // Style updates
+        function updateElementStyle(property, value) {
+            if (!selectedElement) return;
+            
+            const element = document.getElementById(selectedElement);
+            if (element) {
+                if (property === 'fontSize' || property === 'fontFamily' || property === 'color' || property === 'textAlign') {
+                    const textElement = element.querySelector('h1, h2, h3, p') || element;
+                    textElement.style[property] = value;
+                } else {
+                    element.style[property] = value;
+                }
+                saveState();
+            }
+        }
+
+        function updateElementContent(content) {
+            if (!selectedElement) return;
+            
+            const element = document.getElementById(selectedElement);
+            const textElement = element.querySelector('h1, h2, h3, p') || element;
+            textElement.textContent = content;
+            saveState();
+        }
+
+        function updateElementPosition(property, value) {
+            if (!selectedElement) return;
+            
+            const element = document.getElementById(selectedElement);
+            if (element) {
+                element.style[property] = value;
+                saveState();
+            }
+        }
+
+        // Utility functions
+        function toggleGrid() {
+            const grid = document.getElementById('gridOverlay');
+            grid.classList.toggle('opacity-0');
+        }
+
+        function filterTemplates(searchTerm) {
+            const templates = document.querySelectorAll('.template-card');
+            templates.forEach(template => {
+                const templateName = template.querySelector('h4').textContent.toLowerCase();
+                if (templateName.includes(searchTerm.toLowerCase())) {
+                    template.style.display = 'block';
+                } else {
+                    template.style.display = 'none';
+                }
+            });
+        }
+
+        // Template actions
+        function createNewTemplate() {
+            console.log('Creating new template');
+        }
+
+        function uploadTemplate() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*,.pdf';
+            input.onchange = function(event) {
+                const file = event.target.files[0];
+                if (file) {
+                    console.log('Uploading template:', file.name);
+                }
+            };
+            input.click();
+        }
+
+        function duplicateTemplate(templateId) {
+            console.log('Duplicating template:', templateId);
+        }
+
+        function deleteTemplate(templateId) {
+            templateToDelete = templateId;
+            document.getElementById('deleteConfirmDialog').classList.remove('hidden');
+        }
+
+        function closeDeleteDialog() {
+            document.getElementById('deleteConfirmDialog').classList.add('hidden');
+            templateToDelete = null;
+        }
+
+        function confirmDelete() {
+            if (templateToDelete) {
+                console.log('Deleting template:', templateToDelete);
+                // Remove template from UI
+                const templateCard = document.querySelector(`[data-template="${templateToDelete}"]`);
+                if (templateCard) {
+                    templateCard.remove();
+                }
+            }
+            closeDeleteDialog();
+        }
+
+        // Upload functions
+        function uploadBackgroundImage() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = function(event) {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const canvas = document.getElementById('templateCanvas');
+                        canvas.style.backgroundImage = `url(${e.target.result})`;
+                        canvas.style.backgroundSize = 'cover';
+                        canvas.style.backgroundPosition = 'center';
+                        saveState();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        }
+
+        function uploadLogo() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = function(event) {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const logoArea = document.getElementById('logoArea');
+                        logoArea.innerHTML = `<img src="${e.target.result}" alt="Logo" class="w-full h-full object-contain rounded-full">`;
+                        saveState();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        }
+
+        // Undo/Redo functionality
+        function saveState() {
+            const canvas = document.getElementById('templateCanvas');
+            undoStack.push(canvas.innerHTML);
+            redoStack = []; // Clear redo stack
+            if (undoStack.length > 20) {
+                undoStack.shift(); // Limit undo stack size
+            }
+        }
+
+        function undoAction() {
+            if (undoStack.length > 0) {
+                const canvas = document.getElementById('templateCanvas');
+                redoStack.push(canvas.innerHTML);
+                canvas.innerHTML = undoStack.pop();
+            }
+        }
+
+        function redoAction() {
+            if (redoStack.length > 0) {
+                const canvas = document.getElementById('templateCanvas');
+                undoStack.push(canvas.innerHTML);
+                canvas.innerHTML = redoStack.pop();
+            }
+        }
+
+        // Zoom functions
+        function zoomIn() {
+            const canvas = document.getElementById('templateCanvas');
+            const currentScale = parseFloat(canvas.style.transform.match(/scale\((.*?)\)/)?.[1] || '0.8');
+            const newScale = Math.min(currentScale + 0.1, 1.5);
+            canvas.style.transform = `scale(${newScale})`;
+        }
+
+        function zoomOut() {
+            const canvas = document.getElementById('templateCanvas');
+            const currentScale = parseFloat(canvas.style.transform.match(/scale\((.*?)\)/)?.[1] || '0.8');
+            const newScale = Math.max(currentScale - 0.1, 0.3);
+            canvas.style.transform = `scale(${newScale})`;
+        }
+
+        // Template actions
+        function previewTemplate() {
+            window.open('certificate_preview.html', '_blank');
+        }
+
+        function saveTemplate() {
+            console.log('Saving template');
+            // Show success message
+            const successMsg = document.createElement('div');
+            successMsg.className = 'fixed top-4 right-4 bg-success text-white px-4 py-2 rounded-lg shadow-lg z-50';
+            successMsg.textContent = 'Template saved successfully!';
+            document.body.appendChild(successMsg);
+            
+            setTimeout(() => {
+                successMsg.remove();
+            }, 3000);
+        }
+
+        // Navigation functions
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        function toggleNotifications() {
+            console.log('Toggle notifications');
+        }
+
+        function toggleUserMenu() {
+            console.log('Toggle user menu');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Select first template by default
+            selectTemplate('university-standard');
+            
+            // Save initial state
+            saveState();
+            
+            // Click outside to deselect
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('#templateCanvas') && !event.target.closest('#textProperties') && !event.target.closest('#positionProperties') && !event.target.closest('#logoProperties') && !event.target.closest('#backgroundProperties')) {
+                    // Deselect all elements
+                    document.querySelectorAll('[id$="-outline"]').forEach(outline => {
+                        outline.classList.add('opacity-0');
+                    });
+                    selectedElement = null;
+                    
+                    // Show default info
+                    document.getElementById('textProperties').classList.add('hidden');
+                    document.getElementById('positionProperties').classList.add('hidden');
+                    document.getElementById('backgroundProperties').classList.add('hidden');
+                    document.getElementById('logoProperties').classList.add('hidden');
+                    document.getElementById('elementInfo').classList.remove('hidden');
+                }
+            });
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management - Merito</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  
+  <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fmerito7258back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background min-h-screen">
+    <!-- Header Navigation -->
+    <header class="bg-surface shadow-custom-sm border-b border-secondary-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <svg class="h-8 w-8 text-primary" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L3 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-13-5z"/>
+                            <path d="M14 16l-2-2-1.41 1.41L14 18.83l6-6L18.59 11.41 14 16z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-semibold text-text-primary">Merito</h1>
+                        <p class="text-xs text-text-secondary">Event Management Platform</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="admin_dashboard.html" class="text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                    </a>
+                    <a href="event_management.html" class="text-primary font-medium">
+                        <i class="fas fa-calendar-alt mr-2"></i>Events
+                    </a>
+                    <a href="certificate_generator.html" class="text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-certificate mr-2"></i>Certificates
+                    </a>
+                    <a href="user_login.html" class="text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button type="button" class="text-text-secondary hover:text-primary transition-fast" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4">
+                <div class="space-y-2">
+                    <a href="admin_dashboard.html" class="block px-3 py-2 text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                    </a>
+                    <a href="event_management.html" class="block px-3 py-2 text-primary font-medium">
+                        <i class="fas fa-calendar-alt mr-2"></i>Events
+                    </a>
+                    <a href="certificate_generator.html" class="block px-3 py-2 text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-certificate mr-2"></i>Certificates
+                    </a>
+                    <a href="user_login.html" class="block px-3 py-2 text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <!-- Page Header -->
+            <div class="mb-8">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <h2 class="text-3xl font-bold text-text-primary">Event Management</h2>
+                        <p class="mt-2 text-text-secondary">Create, manage, and monitor institutional events</p>
+                    </div>
+                    <div class="mt-4 sm:mt-0">
+                        <button 
+                            onclick="showCreateEventForm()" 
+                            class="btn-primary flex items-center"
+                        >
+                            <i class="fas fa-plus mr-2"></i>
+                            Create New Event
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-surface rounded-lg shadow-custom-sm p-6 border border-secondary-200">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <div class="w-8 h-8 bg-primary-50 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-calendar-alt text-primary"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-text-secondary">Total Events</p>
+                            <p class="text-2xl font-semibold text-text-primary">24</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface rounded-lg shadow-custom-sm p-6 border border-secondary-200">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <div class="w-8 h-8 bg-success-50 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-check-circle text-success"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-text-secondary">Active Events</p>
+                            <p class="text-2xl font-semibold text-text-primary">8</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface rounded-lg shadow-custom-sm p-6 border border-secondary-200">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <div class="w-8 h-8 bg-accent-50 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-users text-accent"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-text-secondary">Total Registrations</p>
+                            <p class="text-2xl font-semibold text-text-primary">1,247</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface rounded-lg shadow-custom-sm p-6 border border-secondary-200">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <div class="w-8 h-8 bg-warning-50 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-clock text-warning"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-text-secondary">Upcoming Events</p>
+                            <p class="text-2xl font-semibold text-text-primary">5</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Events Table Section -->
+            <div class="bg-surface rounded-lg shadow-custom-md border border-secondary-200">
+                <!-- Table Header with Filters -->
+                <div class="px-6 py-4 border-b border-secondary-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
+                        <div class="flex items-center space-x-4">
+                            <h3 class="text-lg font-semibold text-text-primary">Events Overview</h3>
+                            <span class="bg-secondary-100 text-text-secondary px-2 py-1 rounded-full text-sm">24 events</span>
+                        </div>
+                        
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-2 sm:space-y-0 sm:space-x-4">
+                            <!-- Search -->
+                            <div class="relative">
+                                <input 
+                                    type="text" 
+                                    placeholder="Search events..." 
+                                    class="pl-10 pr-4 py-2 border border-secondary-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary"
+                                    id="searchInput"
+                                    onkeyup="filterEvents()"
+                                >
+                                <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-text-secondary"></i>
+                            </div>
+                            
+                            <!-- Status Filter -->
+                            <select 
+                                class="px-4 py-2 border border-secondary-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary"
+                                id="statusFilter"
+                                onchange="filterEvents()"
+                            >
+                                <option value="">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="upcoming">Upcoming</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                            
+                            <!-- Date Filter -->
+                            <input 
+                                type="date" 
+                                class="px-4 py-2 border border-secondary-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary"
+                                id="dateFilter"
+                                onchange="filterEvents()"
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Content -->
+                <div class="overflow-x-auto">
+                    <table class="data-table" id="eventsTable">
+                        <thead>
+                            <tr>
+                                <th class="cursor-pointer" onclick="sortTable(0)">
+                                    Event Name <i class="fas fa-sort ml-1"></i>
+                                </th>
+                                <th class="cursor-pointer" onclick="sortTable(1)">
+                                    Date & Time <i class="fas fa-sort ml-1"></i>
+                                </th>
+                                <th class="cursor-pointer" onclick="sortTable(2)">
+                                    Location <i class="fas fa-sort ml-1"></i>
+                                </th>
+                                <th class="cursor-pointer" onclick="sortTable(3)">
+                                    Status <i class="fas fa-sort ml-1"></i>
+                                </th>
+                                <th class="cursor-pointer" onclick="sortTable(4)">
+                                    Registrations <i class="fas fa-sort ml-1"></i>
+                                </th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="eventsTableBody">
+                            <!-- Event rows will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Table Pagination -->
+                <div class="px-6 py-4 border-t border-secondary-200">
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-text-secondary">
+                            Showing <span id="showingStart">1</span> to <span id="showingEnd">10</span> of <span id="totalEvents">24</span> events
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button 
+                                onclick="previousPage()" 
+                                class="px-3 py-1 border border-secondary-200 rounded text-text-secondary hover:bg-secondary-50 transition-fast"
+                                id="prevBtn"
+                            >
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <span class="px-3 py-1 bg-primary text-white rounded">1</span>
+                            <button 
+                                onclick="nextPage()" 
+                                class="px-3 py-1 border border-secondary-200 rounded text-text-secondary hover:bg-secondary-50 transition-fast"
+                                id="nextBtn"
+                            >
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Create/Edit Event Modal -->
+    <div id="eventModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 modal-backdrop">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-surface rounded-lg shadow-custom-xl max-w-4xl w-full max-h-screen overflow-y-auto modal-content">
+                <!-- Modal Header -->
+                <div class="px-6 py-4 border-b border-secondary-200">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xl font-semibold text-text-primary" id="modalTitle">Create New Event</h3>
+                        <button onclick="closeEventModal()" class="text-text-secondary hover:text-text-primary transition-fast">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Modal Content -->
+                <div class="px-6 py-6">
+                    <form id="eventForm" class="space-y-6">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <!-- Left Column -->
+                            <div class="space-y-6">
+                                <!-- Event Name -->
+                                <div class="floating-label-group">
+                                    <input 
+                                        type="text" 
+                                        id="eventName" 
+                                        name="eventName"
+                                        class="floating-label-input" 
+                                        placeholder=" "
+                                        required
+                                    >
+                                    <label for="eventName" class="floating-label">Event Name</label>
+                                </div>
+
+                                <!-- Event Description -->
+                                <div class="floating-label-group">
+                                    <textarea 
+                                        id="eventDescription" 
+                                        name="eventDescription"
+                                        class="floating-label-input min-h-[120px] resize-none" 
+                                        placeholder=" "
+                                        required
+                                    ></textarea>
+                                    <label for="eventDescription" class="floating-label">Event Description</label>
+                                </div>
+
+                                <!-- Location -->
+                                <div class="floating-label-group">
+                                    <input 
+                                        type="text" 
+                                        id="eventLocation" 
+                                        name="eventLocation"
+                                        class="floating-label-input" 
+                                        placeholder=" "
+                                        required
+                                    >
+                                    <label for="eventLocation" class="floating-label">Location</label>
+                                </div>
+
+                                <!-- Capacity -->
+                                <div class="floating-label-group">
+                                    <input 
+                                        type="number" 
+                                        id="eventCapacity" 
+                                        name="eventCapacity"
+                                        class="floating-label-input" 
+                                        placeholder=" "
+                                        min="1"
+                                        required
+                                    >
+                                    <label for="eventCapacity" class="floating-label">Maximum Capacity</label>
+                                </div>
+                            </div>
+
+                            <!-- Right Column -->
+                            <div class="space-y-6">
+                                <!-- Event Date -->
+                                <div class="floating-label-group">
+                                    <input 
+                                        type="date" 
+                                        id="eventDate" 
+                                        name="eventDate"
+                                        class="floating-label-input" 
+                                        placeholder=" "
+                                        required
+                                    >
+                                    <label for="eventDate" class="floating-label">Event Date</label>
+                                </div>
+
+                                <!-- Event Time -->
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="floating-label-group">
+                                        <input 
+                                            type="time" 
+                                            id="eventStartTime" 
+                                            name="eventStartTime"
+                                            class="floating-label-input" 
+                                            placeholder=" "
+                                            required
+                                        >
+                                        <label for="eventStartTime" class="floating-label">Start Time</label>
+                                    </div>
+                                    <div class="floating-label-group">
+                                        <input 
+                                            type="time" 
+                                            id="eventEndTime" 
+                                            name="eventEndTime"
+                                            class="floating-label-input" 
+                                            placeholder=" "
+                                            required
+                                        >
+                                        <label for="eventEndTime" class="floating-label">End Time</label>
+                                    </div>
+                                </div>
+
+                                <!-- Registration Deadline -->
+                                <div class="floating-label-group">
+                                    <input 
+                                        type="datetime-local" 
+                                        id="registrationDeadline" 
+                                        name="registrationDeadline"
+                                        class="floating-label-input" 
+                                        placeholder=" "
+                                        required
+                                    >
+                                    <label for="registrationDeadline" class="floating-label">Registration Deadline</label>
+                                </div>
+
+                                <!-- Event Category -->
+                                <div class="floating-label-group">
+                                    <select 
+                                        id="eventCategory" 
+                                        name="eventCategory"
+                                        class="floating-label-input" 
+                                        required
+                                    >
+                                        <option value="">Select Category</option>
+                                        <option value="academic">Academic</option>
+                                        <option value="workshop">Workshop</option>
+                                        <option value="seminar">Seminar</option>
+                                        <option value="conference">Conference</option>
+                                        <option value="competition">Competition</option>
+                                        <option value="cultural">Cultural</option>
+                                        <option value="sports">Sports</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                    <label for="eventCategory" class="floating-label">Event Category</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Advanced Options -->
+                        <div class="border-t border-secondary-200 pt-6">
+                            <h4 class="text-lg font-medium text-text-primary mb-4">Advanced Options</h4>
+                            
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                <!-- Registration Requirements -->
+                                <div class="space-y-4">
+                                    <label class="block text-sm font-medium text-text-primary">Registration Requirements</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center">
+                                            <input type="checkbox" class="rounded border-secondary-300 text-primary focus:ring-primary" name="requireApproval">
+                                            <span class="ml-2 text-sm text-text-secondary">Require approval</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" class="rounded border-secondary-300 text-primary focus:ring-primary" name="requirePayment">
+                                            <span class="ml-2 text-sm text-text-secondary">Require payment</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" class="rounded border-secondary-300 text-primary focus:ring-primary" name="allowWaitlist">
+                                            <span class="ml-2 text-sm text-text-secondary">Allow waitlist when full</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Participant Categories -->
+                                <div class="space-y-4">
+                                    <label class="block text-sm font-medium text-text-primary">Participant Categories</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center">
+                                            <input type="checkbox" class="rounded border-secondary-300 text-primary focus:ring-primary" name="allowStudents" checked>
+                                            <span class="ml-2 text-sm text-text-secondary">Students</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" class="rounded border-secondary-300 text-primary focus:ring-primary" name="allowFaculty">
+                                            <span class="ml-2 text-sm text-text-secondary">Faculty</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" class="rounded border-secondary-300 text-primary focus:ring-primary" name="allowExternal">
+                                            <span class="ml-2 text-sm text-text-secondary">External participants</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Generated URLs Section (shown after creation) -->
+                        <div id="generatedUrlsSection" class="hidden border-t border-secondary-200 pt-6">
+                            <h4 class="text-lg font-medium text-text-primary mb-4">Registration Details</h4>
+                            
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                <!-- Registration URL -->
+                                <div class="space-y-2">
+                                    <label class="block text-sm font-medium text-text-primary">Registration URL</label>
+                                    <div class="flex items-center space-x-2">
+                                        <input 
+                                            type="text" 
+                                            id="registrationUrl" 
+                                            class="flex-1 px-3 py-2 border border-secondary-200 rounded-lg bg-secondary-50" 
+                                            readonly
+                                        >
+                                        <button 
+                                            type="button" 
+                                            onclick="copyToClipboard('registrationUrl')"
+                                            class="px-3 py-2 bg-primary text-white rounded-lg hover:bg-primary-700 transition-fast"
+                                        >
+                                            <i class="fas fa-copy"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- QR Code -->
+                                <div class="space-y-2">
+                                    <label class="block text-sm font-medium text-text-primary">QR Code</label>
+                                    <div class="flex items-center justify-center w-32 h-32 border-2 border-dashed border-secondary-300 rounded-lg bg-secondary-50">
+                                        <div id="qrCodeContainer">
+                                            <i class="fas fa-qrcode text-4xl text-text-secondary"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="flex justify-end space-x-4 pt-6 border-t border-secondary-200">
+                            <button 
+                                type="button" 
+                                onclick="closeEventModal()" 
+                                class="btn-secondary"
+                            >
+                                Cancel
+                            </button>
+                            <button 
+                                type="submit" 
+                                class="btn-primary"
+                                id="submitEventBtn"
+                            >
+                                <i class="fas fa-save mr-2"></i>
+                                Create Event
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-surface border-t border-secondary-200 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="text-center text-text-secondary text-sm">
+                <p>&copy; 2025 Merito. All Rights Reserved.</p>
+                <div class="mt-2 space-x-4">
+                    <a href="javascript:void(0)" class="hover:text-primary transition-fast">Privacy Policy</a>
+                    <a href="javascript:void(0)" class="hover:text-primary transition-fast">Terms of Service</a>
+                    <a href="javascript:void(0)" class="hover:text-primary transition-fast">Support</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mock events data
+        let eventsData = [
+            {
+                id: 1,
+                name: "Annual Tech Conference 2025",
+                description: "A comprehensive technology conference featuring industry leaders",
+                date: "2025-03-15",
+                startTime: "09:00",
+                endTime: "17:00",
+                location: "Main Auditorium",
+                capacity: 500,
+                registrations: 342,
+                status: "active",
+                category: "conference",
+                registrationDeadline: "2025-03-10T23:59",
+                registrationUrl: "https://merito.edu/register/tech-conf-2025"
+            },
+            {
+                id: 2,
+                name: "AI Workshop Series",
+                description: "Hands-on workshop covering machine learning fundamentals",
+                date: "2025-02-20",
+                startTime: "14:00",
+                endTime: "16:00",
+                location: "Computer Lab A",
+                capacity: 30,
+                registrations: 28,
+                status: "upcoming",
+                category: "workshop",
+                registrationDeadline: "2025-02-18T12:00",
+                registrationUrl: "https://merito.edu/register/ai-workshop"
+            },
+            {
+                id: 3,
+                name: "Student Research Symposium",
+                description: "Annual showcase of undergraduate research projects",
+                date: "2025-04-22",
+                startTime: "10:00",
+                endTime: "15:00",
+                location: "Science Building",
+                capacity: 200,
+                registrations: 156,
+                status: "active",
+                category: "academic",
+                registrationDeadline: "2025-04-15T17:00",
+                registrationUrl: "https://merito.edu/register/research-symposium"
+            },
+            {
+                id: 4,
+                name: "Career Fair 2025",
+                description: "Connect with top employers and explore career opportunities",
+                date: "2025-01-30",
+                startTime: "11:00",
+                endTime: "16:00",
+                location: "Student Center",
+                capacity: 1000,
+                registrations: 847,
+                status: "completed",
+                category: "other",
+                registrationDeadline: "2025-01-25T23:59",
+                registrationUrl: "https://merito.edu/register/career-fair"
+            },
+            {
+                id: 5,
+                name: "Digital Marketing Seminar",
+                description: "Learn the latest trends in digital marketing and social media",
+                date: "2025-03-08",
+                startTime: "13:00",
+                endTime: "15:30",
+                location: "Business Hall 201",
+                capacity: 80,
+                registrations: 65,
+                status: "active",
+                category: "seminar",
+                registrationDeadline: "2025-03-05T18:00",
+                registrationUrl: "https://merito.edu/register/digital-marketing"
+            }
+        ];
+
+        let currentPage = 1;
+        let eventsPerPage = 10;
+        let filteredEvents = [...eventsData];
+        let editingEventId = null;
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderEventsTable();
+            setMinDate();
+        });
+
+        // Set minimum date for event date input
+        function setMinDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('eventDate').min = today;
+            
+            const now = new Date().toISOString().slice(0, 16);
+            document.getElementById('registrationDeadline').min = now;
+        }
+
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Show create event form
+        function showCreateEventForm() {
+            editingEventId = null;
+            document.getElementById('modalTitle').textContent = 'Create New Event';
+            document.getElementById('submitEventBtn').innerHTML = '<i class="fas fa-save mr-2"></i>Create Event';
+            document.getElementById('eventForm').reset();
+            document.getElementById('generatedUrlsSection').classList.add('hidden');
+            document.getElementById('eventModal').classList.remove('hidden');
+            setTimeout(() => {
+                document.querySelector('.modal-content').classList.add('show');
+            }, 10);
+        }
+
+        // Close event modal
+        function closeEventModal() {
+            document.querySelector('.modal-content').classList.remove('show');
+            setTimeout(() => {
+                document.getElementById('eventModal').classList.add('hidden');
+            }, 300);
+        }
+
+        // Edit event
+        function editEvent(eventId) {
+            const event = eventsData.find(e => e.id === eventId);
+            if (!event) return;
+
+            editingEventId = eventId;
+            document.getElementById('modalTitle').textContent = 'Edit Event';
+            document.getElementById('submitEventBtn').innerHTML = '<i class="fas fa-save mr-2"></i>Update Event';
+
+            // Populate form
+            document.getElementById('eventName').value = event.name;
+            document.getElementById('eventDescription').value = event.description;
+            document.getElementById('eventLocation').value = event.location;
+            document.getElementById('eventCapacity').value = event.capacity;
+            document.getElementById('eventDate').value = event.date;
+            document.getElementById('eventStartTime').value = event.startTime;
+            document.getElementById('eventEndTime').value = event.endTime;
+            document.getElementById('registrationDeadline').value = event.registrationDeadline;
+            document.getElementById('eventCategory').value = event.category;
+
+            // Show generated URLs section
+            document.getElementById('generatedUrlsSection').classList.remove('hidden');
+            document.getElementById('registrationUrl').value = event.registrationUrl;
+
+            document.getElementById('eventModal').classList.remove('hidden');
+            setTimeout(() => {
+                document.querySelector('.modal-content').classList.add('show');
+            }, 10);
+        }
+
+        // Duplicate event
+        function duplicateEvent(eventId) {
+            const event = eventsData.find(e => e.id === eventId);
+            if (!event) return;
+
+            const newEvent = {
+                ...event,
+                id: Math.max(...eventsData.map(e => e.id)) + 1,
+                name: event.name + ' (Copy)',
+                registrations: 0,
+                status: 'upcoming',
+                registrationUrl: `https://merito.edu/register/event-${Date.now()}`
+            };
+
+            eventsData.unshift(newEvent);
+            filterEvents();
+            showToast('Event duplicated successfully!', 'success');
+        }
+
+        // Delete event
+        function deleteEvent(eventId) {
+            if (confirm('Are you sure you want to delete this event? This action cannot be undone.')) {
+                eventsData = eventsData.filter(e => e.id !== eventId);
+                filterEvents();
+                showToast('Event deleted successfully!', 'success');
+            }
+        }
+
+        // Filter events
+        function filterEvents() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+            const dateFilter = document.getElementById('dateFilter').value;
+
+            filteredEvents = eventsData.filter(event => {
+                const matchesSearch = event.name.toLowerCase().includes(searchTerm) ||
+                                    event.location.toLowerCase().includes(searchTerm) ||
+                                    event.category.toLowerCase().includes(searchTerm);
+                
+                const matchesStatus = !statusFilter || event.status === statusFilter;
+                const matchesDate = !dateFilter || event.date === dateFilter;
+
+                return matchesSearch && matchesStatus && matchesDate;
+            });
+
+            currentPage = 1;
+            renderEventsTable();
+        }
+
+        // Sort table
+        function sortTable(columnIndex) {
+            const sortKeys = ['name', 'date', 'location', 'status', 'registrations'];
+            const sortKey = sortKeys[columnIndex];
+
+            filteredEvents.sort((a, b) => {
+                let aVal = a[sortKey];
+                let bVal = b[sortKey];
+
+                if (sortKey === 'registrations') {
+                    return bVal - aVal;
+                }
+
+                if (sortKey === 'date') {
+                    return new Date(aVal) - new Date(bVal);
+                }
+
+                return aVal.toString().localeCompare(bVal.toString());
+            });
+
+            renderEventsTable();
+        }
+
+        // Render events table
+        function renderEventsTable() {
+            const tbody = document.getElementById('eventsTableBody');
+            const startIndex = (currentPage - 1) * eventsPerPage;
+            const endIndex = startIndex + eventsPerPage;
+            const pageEvents = filteredEvents.slice(startIndex, endIndex);
+
+            tbody.innerHTML = pageEvents.map(event => {
+                const registrationPercentage = (event.registrations / event.capacity) * 100;
+                const statusBadge = getStatusBadge(event.status);
+                const formattedDate = new Date(event.date).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                });
+
+                return `
+                    <tr>
+                        <td>
+                            <div>
+                                <div class="font-medium text-text-primary">${event.name}</div>
+                                <div class="text-sm text-text-secondary">${event.category}</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div>
+                                <div class="font-medium text-text-primary">${formattedDate}</div>
+                                <div class="text-sm text-text-secondary">${event.startTime} - ${event.endTime}</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-text-secondary mr-2"></i>
+                                ${event.location}
+                            </div>
+                        </td>
+                        <td>${statusBadge}</td>
+                        <td>
+                            <div>
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-sm font-medium text-text-primary">${event.registrations}/${event.capacity}</span>
+                                    <span class="text-sm text-text-secondary">${Math.round(registrationPercentage)}%</span>
+                                </div>
+                                <div class="w-full bg-secondary-200 rounded-full h-2">
+                                    <div class="bg-primary h-2 rounded-full" style="width: ${registrationPercentage}%"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="flex items-center space-x-2">
+                                <button 
+                                    onclick="editEvent(${event.id})" 
+                                    class="text-primary hover:text-primary-700 transition-fast"
+                                    title="Edit Event"
+                                >
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button 
+                                    onclick="duplicateEvent(${event.id})" 
+                                    class="text-accent hover:text-accent-600 transition-fast"
+                                    title="Duplicate Event"
+                                >
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                                <button 
+                                    onclick="viewQRCode('${event.registrationUrl}')" 
+                                    class="text-success hover:text-success-600 transition-fast"
+                                    title="View QR Code"
+                                >
+                                    <i class="fas fa-qrcode"></i>
+                                </button>
+                                <button 
+                                    onclick="deleteEvent(${event.id})" 
+                                    class="text-error hover:text-error-600 transition-fast"
+                                    title="Delete Event"
+                                >
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Update pagination info
+            document.getElementById('showingStart').textContent = startIndex + 1;
+            document.getElementById('showingEnd').textContent = Math.min(endIndex, filteredEvents.length);
+            document.getElementById('totalEvents').textContent = filteredEvents.length;
+
+            // Update pagination buttons
+            document.getElementById('prevBtn').disabled = currentPage === 1;
+            document.getElementById('nextBtn').disabled = endIndex >= filteredEvents.length;
+        }
+
+        // Get status badge HTML
+        function getStatusBadge(status) {
+            const badges = {
+                active: '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success-100 text-success-800"><i class="fas fa-circle text-xs mr-1"></i>Active</span>',
+                upcoming: '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-warning-100 text-warning-800"><i class="fas fa-clock text-xs mr-1"></i>Upcoming</span>',
+                completed: '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-100 text-secondary-800"><i class="fas fa-check text-xs mr-1"></i>Completed</span>',
+                cancelled: '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-error-100 text-error-800"><i class="fas fa-times text-xs mr-1"></i>Cancelled</span>'
+            };
+            return badges[status] || badges.upcoming;
+        }
+
+        // Pagination functions
+        function previousPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                renderEventsTable();
+            }
+        }
+
+        function nextPage() {
+            if (currentPage * eventsPerPage < filteredEvents.length) {
+                currentPage++;
+                renderEventsTable();
+            }
+        }
+
+        // View QR Code
+        function viewQRCode(url) {
+            alert(`QR Code for: ${url}\n\nIn a real application, this would display the actual QR code.`);
+        }
+
+        // Copy to clipboard
+        function copyToClipboard(elementId) {
+            const element = document.getElementById(elementId);
+            element.select();
+            document.execCommand('copy');
+            showToast('Copied to clipboard!', 'success');
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `fixed top-4 right-4 px-6 py-3 rounded-lg shadow-lg z-50 toast ${type === 'success' ? 'bg-success text-white' : 'bg-primary text-white'}`;
+            toast.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-info-circle'} mr-2"></i>
+                    ${message}
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => document.body.removeChild(toast), 300);
+            }, 3000);
+        }
+
+        // Form submission
+        document.getElementById('eventForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const eventData = {
+                name: formData.get('eventName'),
+                description: formData.get('eventDescription'),
+                location: formData.get('eventLocation'),
+                capacity: parseInt(formData.get('eventCapacity')),
+                date: formData.get('eventDate'),
+                startTime: formData.get('eventStartTime'),
+                endTime: formData.get('eventEndTime'),
+                registrationDeadline: formData.get('registrationDeadline'),
+                category: formData.get('eventCategory'),
+                status: 'upcoming',
+                registrations: 0
+            };
+
+            if (editingEventId) {
+                // Update existing event
+                const eventIndex = eventsData.findIndex(e => e.id === editingEventId);
+                if (eventIndex !== -1) {
+                    eventsData[eventIndex] = { ...eventsData[eventIndex], ...eventData };
+                    showToast('Event updated successfully!', 'success');
+                }
+            } else {
+                // Create new event
+                const newEvent = {
+                    ...eventData,
+                    id: Math.max(...eventsData.map(e => e.id)) + 1,
+                    registrationUrl: `https://merito.edu/register/event-${Date.now()}`
+                };
+                eventsData.unshift(newEvent);
+                
+                // Show generated URLs
+                document.getElementById('generatedUrlsSection').classList.remove('hidden');
+                document.getElementById('registrationUrl').value = newEvent.registrationUrl;
+                document.getElementById('submitEventBtn').innerHTML = '<i class="fas fa-save mr-2"></i>Update Event';
+                
+                showToast('Event created successfully!', 'success');
+            }
+
+            filterEvents();
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('eventModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeEventModal();
+            }
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

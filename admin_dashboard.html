@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Merito</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  
+  <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fmerito7258back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background min-h-screen">
+    <!-- Header Navigation -->
+    <header class="bg-surface shadow-custom-sm border-b border-secondary-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <svg class="h-8 w-8 text-primary" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L3 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-13-5z"/>
+                            <path d="M14 16l-2-2-1.41 1.41L14 18.83l6-6L18.59 11.41 14 16z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-semibold text-text-primary">Merito</h1>
+                        <p class="text-xs text-text-secondary">Event Management Platform</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="admin_dashboard.html" class="text-primary font-medium transition-fast">
+                        <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                    </a>
+                    <a href="event_management.html" class="text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-calendar-alt mr-2"></i>Events
+                    </a>
+                    <a href="certificate_generator.html" class="text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-certificate mr-2"></i>Certificates
+                    </a>
+                    <a href="student_dashboard.html" class="text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-users mr-2"></i>Student View
+                    </a>
+                </nav>
+
+                <!-- User Profile & Actions -->
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <button type="button" class="text-text-secondary hover:text-primary transition-fast" onclick="toggleNotifications()">
+                            <i class="fas fa-bell text-lg"></i>
+                            <span class="absolute -top-1 -right-1 bg-error text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1606287b7-1762248867111.png" 
+                             alt="Admin profile picture" 
+                             class="h-8 w-8 rounded-full object-cover"
+                             onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                        <span class="text-sm font-medium text-text-primary">Dr. Sarah Johnson</span>
+                        <button type="button" class="text-text-secondary hover:text-primary transition-fast" onclick="toggleUserMenu()">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button type="button" class="text-text-secondary hover:text-primary transition-fast" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4">
+                <div class="space-y-2">
+                    <a href="admin_dashboard.html" class="block px-3 py-2 text-primary font-medium transition-fast">
+                        <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                    </a>
+                    <a href="event_management.html" class="block px-3 py-2 text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-calendar-alt mr-2"></i>Events
+                    </a>
+                    <a href="certificate_generator.html" class="block px-3 py-2 text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-certificate mr-2"></i>Certificates
+                    </a>
+                    <a href="student_dashboard.html" class="block px-3 py-2 text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-users mr-2"></i>Student View
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <!-- Welcome Section -->
+            <div class="mb-8">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <h2 class="text-3xl font-bold text-text-primary mb-2">Welcome back, Dr. Johnson</h2>
+                        <p class="text-text-secondary">Here's what's happening with your events today</p>
+                    </div>
+                    <div class="mt-4 sm:mt-0 flex space-x-3">
+                        <a href="event_management.html" class="btn-primary">
+                            <i class="fas fa-plus mr-2"></i>Create Event
+                        </a>
+                        <a href="certificate_generator.html" class="btn-secondary">
+                            <i class="fas fa-certificate mr-2"></i>Generate Certificates
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Metrics Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <!-- Total Events -->
+                <div class="bg-surface rounded-lg shadow-custom-md p-6 border border-secondary-200">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-calendar-alt text-primary text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-text-secondary">Total Events</p>
+                            <p class="text-2xl font-bold text-text-primary">24</p>
+                            <p class="text-xs text-success">
+                                <i class="fas fa-arrow-up mr-1"></i>+3 this month
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificates Issued -->
+                <div class="bg-surface rounded-lg shadow-custom-md p-6 border border-secondary-200">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 bg-success-50 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-certificate text-success text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-text-secondary">Certificates Issued</p>
+                            <p class="text-2xl font-bold text-text-primary">1,247</p>
+                            <p class="text-xs text-success">
+                                <i class="fas fa-arrow-up mr-1"></i>+156 this month
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Registrations -->
+                <div class="bg-surface rounded-lg shadow-custom-md p-6 border border-secondary-200">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 bg-accent-50 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-users text-accent text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-text-secondary">Active Registrations</p>
+                            <p class="text-2xl font-bold text-text-primary">342</p>
+                            <p class="text-xs text-accent">
+                                <i class="fas fa-clock mr-1"></i>5 pending approval
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Available Templates -->
+                <div class="bg-surface rounded-lg shadow-custom-md p-6 border border-secondary-200">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 bg-warning-50 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-file-image text-warning text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-text-secondary">Available Templates</p>
+                            <p class="text-2xl font-bold text-text-primary">12</p>
+                            <p class="text-xs text-warning">
+                                <i class="fas fa-plus mr-1"></i>2 custom added
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Dashboard Content -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Quick Access Cards -->
+                <div class="lg:col-span-2">
+                    <h3 class="text-xl font-semibold text-text-primary mb-6">Quick Access</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Event Management Card -->
+                        <a href="event_management.html" class="group bg-surface rounded-lg shadow-custom-md p-6 border border-secondary-200 hover:shadow-custom-lg transition-all duration-300 hover:border-primary-200">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center group-hover:bg-primary-100 transition-fast">
+                                    <i class="fas fa-calendar-plus text-primary text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-semibold text-text-primary group-hover:text-primary transition-fast">Event Management</h4>
+                                    <p class="text-sm text-text-secondary">Create and manage events</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-text-secondary">Active Events</span>
+                                    <span class="font-medium text-text-primary">8</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-text-secondary">Upcoming Events</span>
+                                    <span class="font-medium text-text-primary">5</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-text-secondary">Draft Events</span>
+                                    <span class="font-medium text-text-primary">3</span>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex items-center text-primary text-sm font-medium group-hover:text-primary-700">
+                                Manage Events <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                            </div>
+                        </a>
+
+                        <!-- Certificate Generator Card -->
+                        <a href="certificate_generator.html" class="group bg-surface rounded-lg shadow-custom-md p-6 border border-secondary-200 hover:shadow-custom-lg transition-all duration-300 hover:border-success-200">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-success-50 rounded-lg flex items-center justify-center group-hover:bg-success-100 transition-fast">
+                                    <i class="fas fa-certificate text-success text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-semibold text-text-primary group-hover:text-success transition-fast">Certificate Generator</h4>
+                                    <p class="text-sm text-text-secondary">Generate bulk certificates</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-text-secondary">Generated This Month</span>
+                                    <span class="font-medium text-text-primary">156</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-text-secondary">Pending Generation</span>
+                                    <span class="font-medium text-text-primary">12</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-text-secondary">Templates Available</span>
+                                    <span class="font-medium text-text-primary">12</span>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex items-center text-success text-sm font-medium group-hover:text-success-700">
+                                Generate Certificates <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                            </div>
+                        </a>
+
+                        <!-- Winner Certificates Card -->
+                        <a href="certificate_generator.html" class="group bg-surface rounded-lg shadow-custom-md p-6 border border-secondary-200 hover:shadow-custom-lg transition-all duration-300 hover:border-accent-200">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-accent-50 rounded-lg flex items-center justify-center group-hover:bg-accent-100 transition-fast">
+                                    <i class="fas fa-trophy text-accent text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-semibold text-text-primary group-hover:text-accent transition-fast">Winner Certificates</h4>
+                                    <p class="text-sm text-text-secondary">Create award certificates</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-text-secondary">1st Place Awards</span>
+                                    <span class="font-medium text-text-primary">24</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-text-secondary">2nd Place Awards</span>
+                                    <span class="font-medium text-text-primary">18</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-text-secondary">3rd Place Awards</span>
+                                    <span class="font-medium text-text-primary">15</span>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex items-center text-accent text-sm font-medium group-hover:text-accent-700">
+                                Create Winner Certificates <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                            </div>
+                        </a>
+
+                        <!-- Template Management Card -->
+                        <a href="certificate_generator.html" class="group bg-surface rounded-lg shadow-custom-md p-6 border border-secondary-200 hover:shadow-custom-lg transition-all duration-300 hover:border-warning-200">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-warning-50 rounded-lg flex items-center justify-center group-hover:bg-warning-100 transition-fast">
+                                    <i class="fas fa-file-image text-warning text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-semibold text-text-primary group-hover:text-warning transition-fast">Template Management</h4>
+                                    <p class="text-sm text-text-secondary">Manage certificate templates</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-text-secondary">Default Templates</span>
+                                    <span class="font-medium text-text-primary">3</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-text-secondary">Custom Templates</span>
+                                    <span class="font-medium text-text-primary">9</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-text-secondary">Recently Used</span>
+                                    <span class="font-medium text-text-primary">5</span>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex items-center text-warning text-sm font-medium group-hover:text-warning-700">
+                                Manage Templates <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Recent Activity Panel -->
+                <div class="lg:col-span-1">
+                    <h3 class="text-xl font-semibold text-text-primary mb-6">Recent Activity</h3>
+                    <div class="bg-surface rounded-lg shadow-custom-md border border-secondary-200">
+                        <div class="p-6">
+                            <div class="space-y-6">
+                                <!-- Activity Item 1 -->
+                                <div class="flex items-start space-x-3">
+                                    <div class="flex-shrink-0">
+                                        <div class="w-8 h-8 bg-success-50 rounded-full flex items-center justify-center">
+                                            <i class="fas fa-certificate text-success text-sm"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <p class="text-sm text-text-primary">
+                                            <span class="font-medium">156 certificates</span> generated for "AI Workshop 2025"
+                                        </p>
+                                        <p class="text-xs text-text-secondary">2 hours ago</p>
+                                    </div>
+                                </div>
+
+                                <!-- Activity Item 2 -->
+                                <div class="flex items-start space-x-3">
+                                    <div class="flex-shrink-0">
+                                        <div class="w-8 h-8 bg-primary-50 rounded-full flex items-center justify-center">
+                                            <i class="fas fa-user-plus text-primary text-sm"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <p class="text-sm text-text-primary">
+                                            <span class="font-medium">23 new registrations</span> for "Data Science Bootcamp"
+                                        </p>
+                                        <p class="text-xs text-text-secondary">4 hours ago</p>
+                                    </div>
+                                </div>
+
+                                <!-- Activity Item 3 -->
+                                <div class="flex items-start space-x-3">
+                                    <div class="flex-shrink-0">
+                                        <div class="w-8 h-8 bg-accent-50 rounded-full flex items-center justify-center">
+                                            <i class="fas fa-calendar-plus text-accent text-sm"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <p class="text-sm text-text-primary">
+                                            New event <span class="font-medium">"Machine Learning Summit"</span> created
+                                        </p>
+                                        <p class="text-xs text-text-secondary">6 hours ago</p>
+                                    </div>
+                                </div>
+
+                                <!-- Activity Item 4 -->
+                                <div class="flex items-start space-x-3">
+                                    <div class="flex-shrink-0">
+                                        <div class="w-8 h-8 bg-warning-50 rounded-full flex items-center justify-center">
+                                            <i class="fas fa-file-upload text-warning text-sm"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <p class="text-sm text-text-primary">
+                                            Custom template <span class="font-medium">"University Gold"</span> uploaded
+                                        </p>
+                                        <p class="text-xs text-text-secondary">1 day ago</p>
+                                    </div>
+                                </div>
+
+                                <!-- Activity Item 5 -->
+                                <div class="flex items-start space-x-3">
+                                    <div class="flex-shrink-0">
+                                        <div class="w-8 h-8 bg-error-50 rounded-full flex items-center justify-center">
+                                            <i class="fas fa-exclamation-triangle text-error text-sm"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <p class="text-sm text-text-primary">
+                                            Registration deadline approaching for <span class="font-medium">"Web Dev Workshop"</span>
+                                        </p>
+                                        <p class="text-xs text-text-secondary">1 day ago</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="px-6 py-3 bg-secondary-50 border-t border-secondary-200 rounded-b-lg">
+                            <a href="javascript:void(0)" class="text-sm text-primary hover:text-primary-700 font-medium transition-fast">
+                                View all activity <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- System Status -->
+                    <div class="mt-6 bg-surface rounded-lg shadow-custom-md border border-secondary-200 p-6">
+                        <h4 class="text-lg font-semibold text-text-primary mb-4">System Status</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-text-secondary">Certificate Generation</span>
+                                <div class="flex items-center">
+                                    <div class="w-2 h-2 bg-success rounded-full mr-2"></div>
+                                    <span class="text-sm text-success font-medium">Operational</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-text-secondary">Event Registration</span>
+                                <div class="flex items-center">
+                                    <div class="w-2 h-2 bg-success rounded-full mr-2"></div>
+                                    <span class="text-sm text-success font-medium">Operational</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-text-secondary">Template Upload</span>
+                                <div class="flex items-center">
+                                    <div class="w-2 h-2 bg-warning rounded-full mr-2"></div>
+                                    <span class="text-sm text-warning font-medium">Maintenance</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface border-t border-secondary-200 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="text-center text-text-secondary text-sm">
+                <p>&copy; 2025 Merito. All Rights Reserved.</p>
+                <div class="mt-2 space-x-4">
+                    <a href="javascript:void(0)" class="hover:text-primary transition-fast">Privacy Policy</a>
+                    <a href="javascript:void(0)" class="hover:text-primary transition-fast">Terms of Service</a>
+                    <a href="javascript:void(0)" class="hover:text-primary transition-fast">Support</a>
+                    <a href="user_login.html" class="hover:text-primary transition-fast">Logout</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Dropdown -->
+    <div id="notificationDropdown" class="hidden fixed top-16 right-4 w-80 bg-surface rounded-lg shadow-custom-lg border border-secondary-200 z-50">
+        <div class="p-4 border-b border-secondary-200">
+            <h3 class="text-lg font-semibold text-text-primary">Notifications</h3>
+        </div>
+        <div class="max-h-96 overflow-y-auto">
+            <div class="p-4 space-y-3">
+                <div class="flex items-start space-x-3 p-3 bg-primary-50 rounded-lg">
+                    <i class="fas fa-info-circle text-primary mt-1"></i>
+                    <div>
+                        <p class="text-sm font-medium text-text-primary">New registration received</p>
+                        <p class="text-xs text-text-secondary">John Doe registered for AI Workshop</p>
+                        <p class="text-xs text-text-secondary">5 minutes ago</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-3 p-3 bg-success-50 rounded-lg">
+                    <i class="fas fa-check-circle text-success mt-1"></i>
+                    <div>
+                        <p class="text-sm font-medium text-text-primary">Certificates generated successfully</p>
+                        <p class="text-xs text-text-secondary">156 certificates for AI Workshop</p>
+                        <p class="text-xs text-text-secondary">2 hours ago</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-3 p-3 bg-warning-50 rounded-lg">
+                    <i class="fas fa-exclamation-triangle text-warning mt-1"></i>
+                    <div>
+                        <p class="text-sm font-medium text-text-primary">Registration deadline approaching</p>
+                        <p class="text-xs text-text-secondary">Web Dev Workshop closes in 2 days</p>
+                        <p class="text-xs text-text-secondary">1 day ago</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="p-4 border-t border-secondary-200">
+            <a href="javascript:void(0)" class="text-sm text-primary hover:text-primary-700 font-medium">View all notifications</a>
+        </div>
+    </div>
+
+    <script>
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Toggle notifications dropdown
+        function toggleNotifications() {
+            const dropdown = document.getElementById('notificationDropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        // Toggle user menu (placeholder)
+        function toggleUserMenu() {
+            // Placeholder for user menu functionality
+            console.log('User menu toggled');
+        }
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function(event) {
+            const notificationDropdown = document.getElementById('notificationDropdown');
+            const notificationButton = event.target.closest('[onclick="toggleNotifications()"]');
+            
+            if (!notificationButton && !notificationDropdown.contains(event.target)) {
+                notificationDropdown.classList.add('hidden');
+            }
+        });
+
+        // Auto-refresh activity feed (placeholder)
+        function refreshActivityFeed() {
+            // Placeholder for real-time activity updates
+            console.log('Activity feed refreshed');
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set up periodic refresh for activity feed
+            setInterval(refreshActivityFeed, 30000); // Refresh every 30 seconds
+            
+            // Add hover effects to metric cards
+            const metricCards = document.querySelectorAll('.grid .bg-surface');
+            metricCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

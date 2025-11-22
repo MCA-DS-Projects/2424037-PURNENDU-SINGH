@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Create Account · Merito{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto">
+    <div class="bg-surface rounded-lg shadow-custom-lg border border-secondary-200 p-6 md:p-10">
+        <div class="text-center mb-10">
+            <div class="w-16 h-16 rounded-full bg-success-50 text-success flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-user-plus text-2xl"></i>
+            </div>
+            <h2 class="text-3xl font-semibold text-text-primary">Create your Merito account</h2>
+            <p class="text-text-secondary mt-2">Students sign up normally. Admins use the special key.</p>
+        </div>
+
+        <form method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="floating-label-group">
+                <input type="text" name="name" id="name" class="floating-label-input" placeholder=" " required>
+                <label class="floating-label" for="name">Full name</label>
+            </div>
+            <div class="floating-label-group">
+                <input type="text" name="designation" id="designation" class="floating-label-input" placeholder=" " required>
+                <label class="floating-label" for="designation">Designation (student, professor...)</label>
+            </div>
+            <div class="floating-label-group">
+                <input type="text" name="course" id="course" class="floating-label-input" placeholder=" " required>
+                <label class="floating-label" for="course">Course / Department</label>
+            </div>
+            <div class="floating-label-group">
+                <input type="email" name="email" id="email" class="floating-label-input" placeholder=" " required>
+                <label class="floating-label" for="email">Email address</label>
+            </div>
+            <div class="floating-label-group">
+                <input type="password" name="password" id="password" class="floating-label-input" placeholder=" " required>
+                <label class="floating-label" for="password">Password</label>
+            </div>
+            <div class="floating-label-group">
+                <input type="password" name="confirm_password" id="confirm_password" class="floating-label-input" placeholder=" " required>
+                <label class="floating-label" for="confirm_password">Confirm password</label>
+            </div>
+            <div class="floating-label-group md:col-span-2">
+                <input type="text" name="special_key" id="special_key" class="floating-label-input" placeholder=" ">
+                <label class="floating-label" for="special_key">Admin special key (leave blank for student)</label>
+            </div>
+
+            <div class="md:col-span-2 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <p class="text-text-secondary text-sm">
+                    By continuing you agree to our privacy policy. Admins must keep the special key secure.
+                </p>
+                <button class="btn-primary px-8 py-3">
+                    <i class="fas fa-user-check mr-2"></i>
+                    Create account
+                </button>
+            </div>
+        </form>
+
+        <p class="text-center text-text-secondary text-sm mt-8">
+            Already have an account?
+            <a href="{{ url_for('login') }}" class="text-primary font-medium">Sign in now</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+

@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Merito</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  
+  <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fmerito7258back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background min-h-screen">
+    <!-- Header Navigation -->
+    <header class="bg-surface shadow-custom-sm border-b border-secondary-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <svg class="h-8 w-8 text-primary" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L3 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-13-5z"/>
+                            <path d="M14 16l-2-2-1.41 1.41L14 18.83l6-6L18.59 11.41 14 16z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-semibold text-text-primary">Merito</h1>
+                        <p class="text-xs text-text-secondary">Event Management Platform</p>
+                    </div>
+                </div>
+
+                <!-- User Profile Section -->
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex items-center space-x-3">
+                        <div class="text-right">
+                            <p class="text-sm font-medium text-text-primary">Sarah Johnson</p>
+                            <p class="text-xs text-text-secondary">Computer Science Student</p>
+                        </div>
+                        <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-primary text-sm"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Navigation Links -->
+                    <nav class="hidden md:flex space-x-6">
+                        <a href="user_login.html" class="text-text-secondary hover:text-primary transition-fast">
+                            <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                        </a>
+                    </nav>
+
+                    <!-- Mobile Menu Button -->
+                    <div class="md:hidden">
+                        <button type="button" class="text-text-secondary hover:text-primary transition-fast" onclick="toggleMobileMenu()">
+                            <i class="fas fa-bars text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4">
+                <div class="space-y-2">
+                    <div class="px-3 py-2 border-b border-secondary-200">
+                        <p class="text-sm font-medium text-text-primary">Sarah Johnson</p>
+                        <p class="text-xs text-text-secondary">Computer Science Student</p>
+                    </div>
+                    <a href="user_login.html" class="block px-3 py-2 text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <!-- Welcome Section -->
+            <div class="mb-8">
+                <div class="bg-gradient-to-r from-primary-50 to-accent-50 rounded-lg p-6 border border-primary-100">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="text-2xl font-bold text-text-primary mb-2">Welcome back, Sarah!</h2>
+                            <p class="text-text-secondary">Discover and register for upcoming events at your institution.</p>
+                        </div>
+                        <div class="hidden md:block">
+                            <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-calendar-check text-2xl text-primary"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-surface rounded-lg shadow-custom-sm p-6 border border-secondary-200">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-success-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-check-circle text-success text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-2xl font-bold text-text-primary">3</p>
+                            <p class="text-sm text-text-secondary">Events Attended</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-surface rounded-lg shadow-custom-sm p-6 border border-secondary-200">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-warning-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-clock text-warning text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-2xl font-bold text-text-primary">2</p>
+                            <p class="text-sm text-text-secondary">Upcoming Events</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-surface rounded-lg shadow-custom-sm p-6 border border-secondary-200">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-accent-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-certificate text-accent text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-2xl font-bold text-text-primary">3</p>
+                            <p class="text-sm text-text-secondary">Certificates Earned</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Available Events Section -->
+            <section class="mb-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-semibold text-text-primary">Available Events</h3>
+                    <div class="flex items-center space-x-4">
+                        <div class="relative">
+                            <input 
+                                type="text" 
+                                placeholder="Search events..." 
+                                class="pl-10 pr-4 py-2 border border-secondary-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-fast"
+                                id="searchEvents"
+                            >
+                            <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-text-secondary"></i>
+                        </div>
+                        <button class="btn-secondary" onclick="resetFilters()">
+                            <i class="fas fa-filter mr-2"></i>Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Events Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="eventsGrid">
+                    <!-- Event Card 1 -->
+                    <div class="bg-surface rounded-lg shadow-custom-md border border-secondary-200 overflow-hidden event-card">
+                        <div class="relative">
+                            <img 
+                                src="https://images.unsplash.com/photo-1666744425481-b2ac3cc167b9" 
+                                alt="Technology conference with modern presentation setup and attendees"
+                                class="w-full h-48 object-cover"
+                                onerror="this.src='https://images.pexels.com/photos/1181533/pexels-photo-1181533.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;"
+                            >
+                            <div class="absolute top-4 right-4">
+                                <span class="bg-success text-white px-3 py-1 rounded-full text-sm font-medium">
+                                    <i class="fas fa-calendar-check mr-1"></i>Open
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="flex-1">
+                                    <h4 class="text-lg font-semibold text-text-primary mb-2">Tech Innovation Summit 2025</h4>
+                                    <p class="text-text-secondary text-sm mb-3">Join industry leaders and innovators for a day of cutting-edge technology discussions, networking, and hands-on workshops.</p>
+                                    
+                                    <div class="space-y-2 text-sm">
+                                        <div class="flex items-center text-text-secondary">
+                                            <i class="fas fa-calendar mr-2 text-primary"></i>
+                                            <span>January 25, 2025 • 9:00 AM - 5:00 PM</span>
+                                        </div>
+                                        <div class="flex items-center text-text-secondary">
+                                            <i class="fas fa-map-marker-alt mr-2 text-primary"></i>
+                                            <span>Main Auditorium, Tech Building</span>
+                                        </div>
+                                        <div class="flex items-center text-text-secondary">
+                                            <i class="fas fa-users mr-2 text-primary"></i>
+                                            <span>150 / 200 registered</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- QR Code Section -->
+                                <div class="ml-4 text-center">
+                                    <div class="bg-surface border-2 border-secondary-200 rounded-lg p-3 mb-2">
+                                        <div class="w-20 h-20 bg-gradient-to-br from-primary-100 to-accent-100 rounded-lg flex items-center justify-center cursor-pointer" onclick="enlargeQR('qr1')">
+                                            <i class="fas fa-qrcode text-2xl text-primary"></i>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-text-secondary">Scan to Register</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between pt-4 border-t border-secondary-200">
+                                <div class="flex items-center space-x-2">
+                                    <span class="bg-primary-100 text-primary px-2 py-1 rounded text-xs font-medium">Technology</span>
+                                    <span class="bg-accent-100 text-accent px-2 py-1 rounded text-xs font-medium">Workshop</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <button class="btn-secondary text-sm px-4 py-2" onclick="viewEventDetails('tech-summit')">
+                                        <i class="fas fa-info-circle mr-1"></i>Details
+                                    </button>
+                                    <button class="btn-primary text-sm px-4 py-2" onclick="registerForEvent('tech-summit')">
+                                        <i class="fas fa-user-plus mr-1"></i>Register
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Event Card 2 -->
+                    <div class="bg-surface rounded-lg shadow-custom-md border border-secondary-200 overflow-hidden event-card">
+                        <div class="relative">
+                            <img 
+                                src="https://images.unsplash.com/photo-1565946590329-fc70903f0ba0" 
+                                alt="Academic research presentation with students and faculty in university setting"
+                                class="w-full h-48 object-cover"
+                                onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;"
+                            >
+                            <div class="absolute top-4 right-4">
+                                <span class="bg-warning text-white px-3 py-1 rounded-full text-sm font-medium">
+                                    <i class="fas fa-clock mr-1"></i>Closing Soon
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="flex-1">
+                                    <h4 class="text-lg font-semibold text-text-primary mb-2">Research Symposium 2025</h4>
+                                    <p class="text-text-secondary text-sm mb-3">Present your research findings and discover groundbreaking work from fellow students and faculty members.</p>
+                                    
+                                    <div class="space-y-2 text-sm">
+                                        <div class="flex items-center text-text-secondary">
+                                            <i class="fas fa-calendar mr-2 text-primary"></i>
+                                            <span>February 8, 2025 • 10:00 AM - 4:00 PM</span>
+                                        </div>
+                                        <div class="flex items-center text-text-secondary">
+                                            <i class="fas fa-map-marker-alt mr-2 text-primary"></i>
+                                            <span>Research Center, Hall A & B</span>
+                                        </div>
+                                        <div class="flex items-center text-text-secondary">
+                                            <i class="fas fa-users mr-2 text-primary"></i>
+                                            <span>89 / 100 registered</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- QR Code Section -->
+                                <div class="ml-4 text-center">
+                                    <div class="bg-surface border-2 border-secondary-200 rounded-lg p-3 mb-2">
+                                        <div class="w-20 h-20 bg-gradient-to-br from-primary-100 to-accent-100 rounded-lg flex items-center justify-center cursor-pointer" onclick="enlargeQR('qr2')">
+                                            <i class="fas fa-qrcode text-2xl text-primary"></i>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-text-secondary">Scan to Register</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between pt-4 border-t border-secondary-200">
+                                <div class="flex items-center space-x-2">
+                                    <span class="bg-success-100 text-success px-2 py-1 rounded text-xs font-medium">Research</span>
+                                    <span class="bg-warning-100 text-warning px-2 py-1 rounded text-xs font-medium">Academic</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <button class="btn-secondary text-sm px-4 py-2" onclick="viewEventDetails('research-symposium')">
+                                        <i class="fas fa-info-circle mr-1"></i>Details
+                                    </button>
+                                    <button class="btn-primary text-sm px-4 py-2" onclick="registerForEvent('research-symposium')">
+                                        <i class="fas fa-user-plus mr-1"></i>Register
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Event Card 3 -->
+                    <div class="bg-surface rounded-lg shadow-custom-md border border-secondary-200 overflow-hidden event-card">
+                        <div class="relative">
+                            <img 
+                                src="https://images.unsplash.com/photo-1695172606947-43fcbcfbe8f4" 
+                                alt="Career fair with professional booths and networking opportunities for students"
+                                class="w-full h-48 object-cover"
+                                onerror="this.src='https://images.unsplash.com/photo-1559136555-9303baea8ebd?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;"
+                            >
+                            <div class="absolute top-4 right-4">
+                                <span class="bg-success text-white px-3 py-1 rounded-full text-sm font-medium">
+                                    <i class="fas fa-calendar-check mr-1"></i>Open
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="flex-1">
+                                    <h4 class="text-lg font-semibold text-text-primary mb-2">Career Fair 2025</h4>
+                                    <p class="text-text-secondary text-sm mb-3">Connect with top employers, explore career opportunities, and network with industry professionals.</p>
+                                    
+                                    <div class="space-y-2 text-sm">
+                                        <div class="flex items-center text-text-secondary">
+                                            <i class="fas fa-calendar mr-2 text-primary"></i>
+                                            <span>February 15, 2025 • 11:00 AM - 6:00 PM</span>
+                                        </div>
+                                        <div class="flex items-center text-text-secondary">
+                                            <i class="fas fa-map-marker-alt mr-2 text-primary"></i>
+                                            <span>Student Center, Main Floor</span>
+                                        </div>
+                                        <div class="flex items-center text-text-secondary">
+                                            <i class="fas fa-users mr-2 text-primary"></i>
+                                            <span>245 / 300 registered</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- QR Code Section -->
+                                <div class="ml-4 text-center">
+                                    <div class="bg-surface border-2 border-secondary-200 rounded-lg p-3 mb-2">
+                                        <div class="w-20 h-20 bg-gradient-to-br from-primary-100 to-accent-100 rounded-lg flex items-center justify-center cursor-pointer" onclick="enlargeQR('qr3')">
+                                            <i class="fas fa-qrcode text-2xl text-primary"></i>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-text-secondary">Scan to Register</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between pt-4 border-t border-secondary-200">
+                                <div class="flex items-center space-x-2">
+                                    <span class="bg-accent-100 text-accent px-2 py-1 rounded text-xs font-medium">Career</span>
+                                    <span class="bg-primary-100 text-primary px-2 py-1 rounded text-xs font-medium">Networking</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <button class="btn-secondary text-sm px-4 py-2" onclick="viewEventDetails('career-fair')">
+                                        <i class="fas fa-info-circle mr-1"></i>Details
+                                    </button>
+                                    <button class="btn-primary text-sm px-4 py-2" onclick="registerForEvent('career-fair')">
+                                        <i class="fas fa-user-plus mr-1"></i>Register
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Event Card 4 -->
+                    <div class="bg-surface rounded-lg shadow-custom-md border border-secondary-200 overflow-hidden event-card">
+                        <div class="relative">
+                            <img 
+                                src="https://images.unsplash.com/photo-1701964473233-baca346e9be7" 
+                                alt="Cultural festival with diverse performances and student participation"
+                                class="w-full h-48 object-cover"
+                                onerror="this.src='https://images.pexels.com/photos/1190298/pexels-photo-1190298.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;"
+                            >
+                            <div class="absolute top-4 right-4">
+                                <span class="bg-error text-white px-3 py-1 rounded-full text-sm font-medium">
+                                    <i class="fas fa-times-circle mr-1"></i>Full
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6 opacity-75">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="flex-1">
+                                    <h4 class="text-lg font-semibold text-text-primary mb-2">Cultural Festival 2025</h4>
+                                    <p class="text-text-secondary text-sm mb-3">Celebrate diversity through music, dance, food, and cultural exhibitions from around the world.</p>
+                                    
+                                    <div class="space-y-2 text-sm">
+                                        <div class="flex items-center text-text-secondary">
+                                            <i class="fas fa-calendar mr-2 text-primary"></i>
+                                            <span>March 5, 2025 • 2:00 PM - 8:00 PM</span>
+                                        </div>
+                                        <div class="flex items-center text-text-secondary">
+                                            <i class="fas fa-map-marker-alt mr-2 text-primary"></i>
+                                            <span>Campus Quad & Performance Hall</span>
+                                        </div>
+                                        <div class="flex items-center text-text-secondary">
+                                            <i class="fas fa-users mr-2 text-primary"></i>
+                                            <span>500 / 500 registered</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- QR Code Section -->
+                                <div class="ml-4 text-center">
+                                    <div class="bg-surface border-2 border-secondary-200 rounded-lg p-3 mb-2 opacity-50">
+                                        <div class="w-20 h-20 bg-gradient-to-br from-secondary-100 to-secondary-200 rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-qrcode text-2xl text-secondary"></i>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-text-secondary">Registration Full</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between pt-4 border-t border-secondary-200">
+                                <div class="flex items-center space-x-2">
+                                    <span class="bg-secondary-100 text-secondary px-2 py-1 rounded text-xs font-medium">Cultural</span>
+                                    <span class="bg-secondary-100 text-secondary px-2 py-1 rounded text-xs font-medium">Festival</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <button class="btn-secondary text-sm px-4 py-2" onclick="viewEventDetails('cultural-festival')">
+                                        <i class="fas fa-info-circle mr-1"></i>Details
+                                    </button>
+                                    <button class="btn-secondary text-sm px-4 py-2 opacity-50 cursor-not-allowed" disabled>
+                                        <i class="fas fa-ban mr-1"></i>Full
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Registration History Section -->
+            <section class="mb-8">
+                <h3 class="text-xl font-semibold text-text-primary mb-6">My Registration History</h3>
+                
+                <div class="bg-surface rounded-lg shadow-custom-sm border border-secondary-200 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th class="text-left">Event Name</th>
+                                    <th class="text-left">Date</th>
+                                    <th class="text-left">Status</th>
+                                    <th class="text-left">Certificate</th>
+                                    <th class="text-left">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="flex items-center">
+                                            <div class="w-10 h-10 bg-success-100 rounded-lg flex items-center justify-center mr-3">
+                                                <i class="fas fa-code text-success"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium text-text-primary">Programming Workshop</p>
+                                                <p class="text-sm text-text-secondary">Advanced Python Techniques</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="text-text-secondary">Dec 15, 2024</td>
+                                    <td>
+                                        <span class="bg-success-100 text-success px-3 py-1 rounded-full text-sm font-medium">
+                                            <i class="fas fa-check-circle mr-1"></i>Completed
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <button class="text-primary hover:text-primary-700 transition-fast" onclick="downloadCertificate('prog-workshop')">
+                                            <i class="fas fa-download mr-1"></i>Download
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button class="btn-secondary text-sm px-3 py-1" onclick="viewEventDetails('prog-workshop')">
+                                            <i class="fas fa-eye mr-1"></i>View
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="flex items-center">
+                                            <div class="w-10 h-10 bg-warning-100 rounded-lg flex items-center justify-center mr-3">
+                                                <i class="fas fa-users text-warning"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium text-text-primary">Leadership Seminar</p>
+                                                <p class="text-sm text-text-secondary">Building Tomorrow's Leaders</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="text-text-secondary">Jan 20, 2025</td>
+                                    <td>
+                                        <span class="bg-warning-100 text-warning px-3 py-1 rounded-full text-sm font-medium">
+                                            <i class="fas fa-clock mr-1"></i>Upcoming
+                                        </span>
+                                    </td>
+                                    <td class="text-text-secondary">Pending</td>
+                                    <td>
+                                        <button class="btn-secondary text-sm px-3 py-1" onclick="viewEventDetails('leadership-seminar')">
+                                            <i class="fas fa-eye mr-1"></i>View
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="flex items-center">
+                                            <div class="w-10 h-10 bg-accent-100 rounded-lg flex items-center justify-center mr-3">
+                                                <i class="fas fa-flask text-accent"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium text-text-primary">Science Fair 2024</p>
+                                                <p class="text-sm text-text-secondary">Innovation in STEM</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="text-text-secondary">Nov 28, 2024</td>
+                                    <td>
+                                        <span class="bg-success-100 text-success px-3 py-1 rounded-full text-sm font-medium">
+                                            <i class="fas fa-check-circle mr-1"></i>Completed
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <button class="text-primary hover:text-primary-700 transition-fast" onclick="downloadCertificate('science-fair')">
+                                            <i class="fas fa-download mr-1"></i>Download
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button class="btn-secondary text-sm px-3 py-1" onclick="viewEventDetails('science-fair')">
+                                            <i class="fas fa-eye mr-1"></i>View
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- QR Code Modal -->
+    <div id="qrModal" class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-surface rounded-lg shadow-custom-xl max-w-md w-full p-6 transform scale-95 transition-all duration-300" id="qrModalContent">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-text-primary">Event Registration QR Code</h3>
+                <button onclick="closeQRModal()" class="text-text-secondary hover:text-primary transition-fast">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-48 h-48 bg-gradient-to-br from-primary-100 to-accent-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-qrcode text-6xl text-primary"></i>
+                </div>
+                <p class="text-text-secondary mb-4">Scan this QR code with your mobile device to register for the event</p>
+                <div class="flex items-center justify-center space-x-4">
+                    <button class="btn-secondary" onclick="copyRegistrationLink()">
+                        <i class="fas fa-copy mr-2"></i>Copy Link
+                    </button>
+                    <button class="btn-primary" onclick="openRegistrationLink()">
+                        <i class="fas fa-external-link-alt mr-2"></i>Open Link
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Details Modal -->
+    <div id="eventModal" class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-surface rounded-lg shadow-custom-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto transform scale-95 transition-all duration-300" id="eventModalContent">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-semibold text-text-primary">Event Details</h3>
+                    <button onclick="closeEventModal()" class="text-text-secondary hover:text-primary transition-fast">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <div id="eventDetailsContent">
+                    <!-- Event details will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-surface border-t border-secondary-200 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="text-center text-text-secondary text-sm">
+                <p>&copy; 2025 Merito. All Rights Reserved.</p>
+                <div class="mt-2 space-x-4">
+                    <a href="javascript:void(0)" class="hover:text-primary transition-fast">Privacy Policy</a>
+                    <a href="javascript:void(0)" class="hover:text-primary transition-fast">Terms of Service</a>
+                    <a href="javascript:void(0)" class="hover:text-primary transition-fast">Support</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mock event data
+        const events = {
+            'tech-summit': {
+                title: 'Tech Innovation Summit 2025',
+                date: 'January 25, 2025',
+                time: '9:00 AM - 5:00 PM',
+                location: 'Main Auditorium, Tech Building',
+                description: 'Join industry leaders and innovators for a day of cutting-edge technology discussions, networking, and hands-on workshops. This summit will feature keynote speakers from major tech companies, interactive workshops on emerging technologies, and networking opportunities with professionals and peers.',
+                capacity: '150 / 200',
+                tags: ['Technology', 'Workshop'],
+                registrationUrl: 'https://merito.edu/register/tech-summit-2025'
+            },
+            'research-symposium': {
+                title: 'Research Symposium 2025',
+                date: 'February 8, 2025',
+                time: '10:00 AM - 4:00 PM',
+                location: 'Research Center, Hall A & B',
+                description: 'Present your research findings and discover groundbreaking work from fellow students and faculty members. The symposium includes poster sessions, oral presentations, and panel discussions covering various research areas.',
+                capacity: '89 / 100',
+                tags: ['Research', 'Academic'],
+                registrationUrl: 'https://merito.edu/register/research-symposium-2025'
+            },
+            'career-fair': {
+                title: 'Career Fair 2025',
+                date: 'February 15, 2025',
+                time: '11:00 AM - 6:00 PM',
+                location: 'Student Center, Main Floor',
+                description: 'Connect with top employers, explore career opportunities, and network with industry professionals. Over 50 companies will be present, offering internships, full-time positions, and career guidance.',
+                capacity: '245 / 300',
+                tags: ['Career', 'Networking'],
+                registrationUrl: 'https://merito.edu/register/career-fair-2025'
+            },
+            'cultural-festival': {
+                title: 'Cultural Festival 2025',
+                date: 'March 5, 2025',
+                time: '2:00 PM - 8:00 PM',
+                location: 'Campus Quad & Performance Hall',
+                description: 'Celebrate diversity through music, dance, food, and cultural exhibitions from around the world. Experience performances, taste international cuisine, and learn about different cultures.',
+                capacity: '500 / 500',
+                tags: ['Cultural', 'Festival'],
+                registrationUrl: 'https://merito.edu/register/cultural-festival-2025'
+            }
+        };
+
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Search functionality
+        document.getElementById('searchEvents').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const eventCards = document.querySelectorAll('.event-card');
+            
+            eventCards.forEach(card => {
+                const title = card.querySelector('h4').textContent.toLowerCase();
+                const description = card.querySelector('p').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Reset filters
+        function resetFilters() {
+            document.getElementById('searchEvents').value = '';
+            const eventCards = document.querySelectorAll('.event-card');
+            eventCards.forEach(card => {
+                card.style.display = 'block';
+            });
+        }
+
+        // QR Code functionality
+        function enlargeQR(qrId) {
+            const modal = document.getElementById('qrModal');
+            const modalContent = document.getElementById('qrModalContent');
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modalContent.classList.add('scale-100');
+                modalContent.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeQRModal() {
+            const modal = document.getElementById('qrModal');
+            const modalContent = document.getElementById('qrModalContent');
+            
+            modalContent.classList.add('scale-95');
+            modalContent.classList.remove('scale-100');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function copyRegistrationLink() {
+            navigator.clipboard.writeText('https://merito.edu/register/event-2025').then(() => {
+                showToast('Registration link copied to clipboard!', 'success');
+            });
+        }
+
+        function openRegistrationLink() {
+            window.open('https://merito.edu/register/event-2025', '_blank');
+        }
+
+        // Event details functionality
+        function viewEventDetails(eventId) {
+            const event = events[eventId];
+            if (!event) return;
+
+            const modal = document.getElementById('eventModal');
+            const modalContent = document.getElementById('eventModalContent');
+            const detailsContent = document.getElementById('eventDetailsContent');
+            
+            detailsContent.innerHTML = `
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="text-lg font-semibold text-text-primary mb-2">${event.title}</h4>
+                        <p class="text-text-secondary">${event.description}</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center text-text-secondary">
+                                <i class="fas fa-calendar mr-3 text-primary w-5"></i>
+                                <span>${event.date}</span>
+                            </div>
+                            <div class="flex items-center text-text-secondary">
+                                <i class="fas fa-clock mr-3 text-primary w-5"></i>
+                                <span>${event.time}</span>
+                            </div>
+                            <div class="flex items-center text-text-secondary">
+                                <i class="fas fa-map-marker-alt mr-3 text-primary w-5"></i>
+                                <span>${event.location}</span>
+                            </div>
+                            <div class="flex items-center text-text-secondary">
+                                <i class="fas fa-users mr-3 text-primary w-5"></i>
+                                <span>${event.capacity} registered</span>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="w-32 h-32 bg-gradient-to-br from-primary-100 to-accent-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-qrcode text-4xl text-primary"></i>
+                            </div>
+                            <p class="text-sm text-text-secondary">Scan to register</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-2">
+                        ${event.tags.map(tag => `<span class="bg-primary-100 text-primary px-3 py-1 rounded-full text-sm font-medium">${tag}</span>`).join('')}
+                    </div>
+                    
+                    <div class="flex items-center justify-end space-x-3 pt-4 border-t border-secondary-200">
+                        <button class="btn-secondary" onclick="copyRegistrationLink()">
+                            <i class="fas fa-copy mr-2"></i>Copy Link
+                        </button>
+                        <button class="btn-primary" onclick="registerForEvent('${eventId}')">
+                            <i class="fas fa-user-plus mr-2"></i>Register Now
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modalContent.classList.add('scale-100');
+                modalContent.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeEventModal() {
+            const modal = document.getElementById('eventModal');
+            const modalContent = document.getElementById('eventModalContent');
+            
+            modalContent.classList.add('scale-95');
+            modalContent.classList.remove('scale-100');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Registration functionality
+        function registerForEvent(eventId) {
+            const event = events[eventId];
+            if (!event) return;
+
+            showToast(`Registration initiated for ${event.title}`, 'success');
+            
+            // Simulate registration process
+            setTimeout(() => {
+                showToast('Registration successful! Check your email for confirmation.', 'success');
+            }, 1500);
+        }
+
+        // Certificate download
+        function downloadCertificate(eventId) {
+            showToast('Certificate download started...', 'success');
+            
+            // Simulate download
+            setTimeout(() => {
+                showToast('Certificate downloaded successfully!', 'success');
+            }, 1000);
+        }
+
+        // Toast notification system
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `fixed top-4 right-4 z-60 p-4 rounded-lg shadow-custom-lg transform translate-x-full transition-transform duration-300 ${
+                type === 'success' ? 'bg-success text-white' : 
+                type === 'error' ? 'bg-error text-white' : 
+                'bg-primary text-white'
+            }`;
+            
+            toast.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'} mr-2"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-x-full');
+            }, 100);
+            
+            setTimeout(() => {
+                toast.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+
+        // Close modals when clicking outside
+        document.addEventListener('click', function(e) {
+            const qrModal = document.getElementById('qrModal');
+            const eventModal = document.getElementById('eventModal');
+            
+            if (e.target === qrModal) {
+                closeQRModal();
+            }
+            
+            if (e.target === eventModal) {
+                closeEventModal();
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeQRModal();
+                closeEventModal();
+            }
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

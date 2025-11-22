@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+{% block title %}Winner Certificates · Merito{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+    <div class="bg-surface border border-secondary-200 rounded-lg shadow-custom-md p-6">
+        <h2 class="text-3xl font-semibold text-text-primary mb-2">Winner Certificates</h2>
+        <p class="text-text-secondary">Generate beautifully formatted certificates for 1st, 2nd, 3rd place winners or any special awards.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-8">
+            <section class="bg-surface border border-secondary-200 rounded-lg shadow-custom-sm p-6 space-y-6">
+                <div>
+                    <h3 class="text-xl font-semibold text-text-primary">Winner Details</h3>
+                    <p class="text-text-secondary text-sm">Add each winner manually. Provide at least name, course/department, and their rank.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <input type="text" id="winnerName" class="floating-label-input" placeholder="Winner Name">
+                        <input type="text" id="winnerCourse" class="floating-label-input" placeholder="Course / Department">
+                        <select id="winnerRank" class="floating-label-input">
+                            <option value="1st Place">1st Place</option>
+                            <option value="2nd Place">2nd Place</option>
+                            <option value="3rd Place">3rd Place</option>
+                            <option value="Special Mention">Special Mention</option>
+                        </select>
+                    </div>
+                    <div class="flex gap-3">
+                        <button type="button" class="btn-secondary" id="addWinnerBtn">
+                            <i class="fas fa-plus mr-2"></i>Add Winner
+                        </button>
+                        <button type="button" class="btn-secondary" id="clearWinnersBtn">
+                            <i class="fas fa-trash mr-2"></i>Clear All
+                        </button>
+                    </div>
+                </div>
+
+                <div class="border border-secondary-200 rounded-lg overflow-auto">
+                    <table class="min-w-full text-sm" id="winnersTable">
+                        <thead class="bg-secondary-50 text-text-secondary">
+                            <tr>
+                                <th class="px-4 py-2 text-left">Name</th>
+                                <th class="px-4 py-2 text-left">Course</th>
+                                <th class="px-4 py-2 text-left">Rank</th>
+                                <th class="px-4 py-2 text-left"></th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="bg-surface border border-secondary-200 rounded-lg shadow-custom-sm p-6 space-y-6">
+                <div>
+                    <h3 class="text-xl font-semibold text-text-primary">Template · Common Details</h3>
+                    <p class="text-text-secondary text-sm">Reuse the same template engine from the bulk generator.</p>
+                </div>
+
+                <form method="POST" id="winnerForm" class="space-y-6">
+                    <input type="hidden" name="intent" value="generate_winners">
+                    <input type="hidden" name="mapping_json" id="winner_mapping_json" value="{}">
+                    <input type="hidden" name="template_filename" id="winner_template_filename" value="{{ templates[0].path.name if templates else '' }}">
+                    <input type="hidden" name="winners_json" id="winners_json" value="[]">
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="floating-label-group">
+                            <input type="text" name="event_name" id="winner_event_name" class="floating-label-input" placeholder=" ">
+                            <label class="floating-label" for="winner_event_name">Event Name</label>
+                        </div>
+                        <div class="floating-label-group">
+                            <input type="text" name="signature_name" id="winner_signature_name" class="floating-label-input" placeholder=" ">
+                            <label class="floating-label" for="winner_signature_name">Signature Name</label>
+                        </div>
+                        <div class="floating-label-group">
+                            <input type="text" name="certificate_date" id="winner_certificate_date" class="floating-label-input" placeholder=" ">
+                            <label class="floating-label" for="winner_certificate_date">Displayed Date</label>
+                        </div>
+                        <div class="floating-label-group">
+                            <input type="text" name="certificate_prefix" id="winner_certificate_prefix" class="floating-label-input" placeholder=" " value="WIN">
+                            <label class="floating-label" for="winner_certificate_prefix">Certificate Prefix</label>
+                        </div>
+                        <div class="floating-label-group">
+                            <input type="text" name="certificate_date_code" id="winner_certificate_date_code" class="floating-label-input" placeholder=" " value="{{ now().strftime('%d%m%Y') }}">
+                            <label class="floating-label" for="winner_certificate_date_code">Date Code</label>
+                        </div>
+                        <div class="floating-label-group md:col-span-2">
+                            <select name="font_name" id="winner_font_name" class="floating-label-input" required>
+                                <option value="" disabled selected>Select font</option>
+                                {% for font in fonts %}
+                                    <option value="{{ font.name }}">{{ font.name }}</option>
+                                {% endfor %}
+                            </select>
+                            <label class="floating-label" for="winner_font_name">Font Family</label>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h4 class="text-lg font-semibold text-text-primary">Coordinate Mapping</h4>
+                        <div class="flex flex-wrap gap-3" id="winnerFieldSelector">
+                            {% for field in mapper_fields %}
+                                <button type="button" class="px-3 py-1 rounded-full border border-secondary-300 text-sm text-text-secondary hover:border-primary hover:text-primary transition-fast field-chip" data-field="{{ field.key }}">
+                                    {{ field.label }}
+                                </button>
+                            {% endfor %}
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                            <div class="lg:col-span-2 border border-secondary-200 rounded-lg overflow-hidden relative">
+                                <div class="aspect-[4/3] bg-secondary-50 flex items-center justify-center relative" id="winnerTemplateCanvas">
+                                    <img id="winnerTemplateImage" src="{{ url_for('static', filename='uploads/templates/' ~ templates[0].path.name) if templates else '' }}" alt="Template preview" class="object-contain max-h-[70vh]">
+                                    <div id="winnerTemplateMarkers" class="absolute inset-0 pointer-events-none"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-4 border border-secondary-200 rounded-lg p-4">
+                                <h5 class="font-medium text-text-primary">Field Settings</h5>
+                                <div class="floating-label-group">
+                                    <input type="number" id="winnerFontSizeInput" class="floating-label-input" placeholder=" " min="12" max="120" step="2">
+                                    <label class="floating-label" for="winnerFontSizeInput">Font Size</label>
+                                </div>
+                                <div class="floating-label-group">
+                                    <input type="color" id="winnerFontColorInput" class="floating-label-input h-12" value="#1E293B">
+                                    <label class="floating-label" for="winnerFontColorInput">Font Color</label>
+                                </div>
+                                <div class="floating-label-group">
+                                    <select id="winnerAlignmentInput" class="floating-label-input">
+                                        <option value="center">Center</option>
+                                        <option value="left">Left</option>
+                                        <option value="right">Right</option>
+                                    </select>
+                                    <label class="floating-label" for="winnerAlignmentInput">Alignment</label>
+                                </div>
+                                <p class="text-xs text-text-secondary">Click on the template to set coordinates for the active field.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="border border-secondary-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-text-primary mb-2">Select Template</h4>
+                            <div class="space-y-3 max-h-64 overflow-auto">
+                                {% for template in templates %}
+                                    <label class="flex items-center space-x-3 cursor-pointer border border-secondary-200 rounded-lg p-2 hover:border-primary transition-fast">
+                                        <input type="radio" name="winner_template_proxy" value="{{ template.path.name }}" class="hidden" data-winner-template-input data-template-url="{{ url_for('static', filename='uploads/templates/' ~ template.path.name) }}" {{ 'checked' if loop.first else '' }}>
+                                        <div class="h-10 w-16 border border-secondary-200 overflow-hidden rounded">
+                                            <img src="{{ url_for('static', filename='uploads/templates/' ~ template.path.name) }}" alt="{{ template.name }}" class="object-cover w-full h-full template-thumb">
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-medium text-text-primary">{{ template.name }}</p>
+                                            <p class="text-xs text-text-secondary">{{ 'Default' if template.is_default else 'Custom' }}</p>
+                                        </div>
+                                    </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="flex flex-col justify-between gap-4">
+                            <p class="text-text-secondary text-sm">After configuring winners and coordinates, click generate to download a ZIP containing individual awards.</p>
+                            <button class="btn-primary">
+                                <i class="fas fa-trophy mr-2"></i>Generate Winner Certificates
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+        <div class="space-y-8">
+            <section class="bg-surface border border-secondary-200 rounded-lg shadow-custom-sm p-6">
+                <h3 class="text-xl font-semibold text-text-primary">Quick Reminders</h3>
+                <ul class="text-sm text-text-secondary space-y-2 list-disc list-inside mt-4">
+                    <li>Add at least one winner entry before generating.</li>
+                    <li>Reuse coordinate mapping from bulk generator for consistent placement.</li>
+                    <li>Different ranks can share the same template – just change the text copy.</li>
+                </ul>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block body_scripts %}
+<script>
+    window.meritoWinnerConfig = {
+        fields: {{ mapper_fields|tojson }},
+        mapping: {},
+        defaultFontSize: 48
+    };
+</script>
+<script src="{{ url_for('static', filename='js/coords.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/preview.js') }}" defer></script>
+{% endblock %}
+
+

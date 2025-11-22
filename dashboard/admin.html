@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard · Merito{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+    <div class="bg-surface border border-secondary-200 rounded-lg shadow-custom-md p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div>
+                <p class="text-sm text-text-secondary mb-1">Hello {{ current_user.name }}</p>
+                <h2 class="text-3xl font-semibold text-text-primary">Your command centre</h2>
+                <p class="text-text-secondary mt-1">Monitor events, registrations, and certificate jobs.</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+                <a href="{{ url_for('manage_events') }}" class="btn-primary">
+                    <i class="fas fa-calendar-plus mr-2"></i>New Event
+                </a>
+                <a href="{{ url_for('certificates') }}" class="btn-secondary">
+                    <i class="fas fa-certificate mr-2"></i>Generate Certificates
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-surface border border-secondary-200 rounded-lg p-5 shadow-custom-sm">
+            <p class="text-sm text-text-secondary">Registered Users</p>
+            <p class="text-4xl font-semibold text-text-primary mt-2">{{ stats.total_users }}</p>
+            <p class="text-xs text-text-secondary mt-1">Admins + students</p>
+        </div>
+        <div class="bg-surface border border-secondary-200 rounded-lg p-5 shadow-custom-sm">
+            <p class="text-sm text-text-secondary">Events Published</p>
+            <p class="text-4xl font-semibold text-text-primary mt-2">{{ stats.total_events }}</p>
+            <p class="text-xs text-text-secondary mt-1">Historical + current</p>
+        </div>
+        <div class="bg-surface border border-secondary-200 rounded-lg p-5 shadow-custom-sm">
+            <p class="text-sm text-text-secondary">Certificates Issued</p>
+            <p class="text-4xl font-semibold text-text-primary mt-2">{{ stats.certificates_issued }}</p>
+            <p class="text-xs text-text-secondary mt-1">Across all jobs</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-surface border border-secondary-200 rounded-lg shadow-custom-md p-6">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h3 class="text-xl font-semibold text-text-primary">Current Event</h3>
+                    <p class="text-text-secondary text-sm">What students can see right now</p>
+                </div>
+                <a href="{{ url_for('manage_events') }}" class="text-primary text-sm font-medium">Update</a>
+            </div>
+            {% if event %}
+                <div class="space-y-2">
+                    <h4 class="text-2xl font-semibold text-text-primary">{{ event.title }}</h4>
+                    <p class="text-text-secondary">{{ event.description }}</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                        <div class="p-4 border border-secondary-200 rounded-lg">
+                            <p class="text-xs uppercase text-text-secondary tracking-wider">Date & Time</p>
+                            <p class="text-text-primary font-medium">{{ event.date }} · {{ event.time }}</p>
+                        </div>
+                        <div class="p-4 border border-secondary-200 rounded-lg">
+                            <p class="text-xs uppercase text-text-secondary tracking-wider">Venue</p>
+                            <p class="text-text-primary font-medium">{{ event.location }}</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex flex-wrap items-center gap-4">
+                        <a href="{{ event.registration_link }}" target="_blank" class="btn-primary">
+                            <i class="fas fa-link mr-2"></i>Registration Link
+                        </a>
+                        {% if event.registration_qr %}
+                            <div class="flex items-center space-x-3">
+                                <img src="{{ url_for('static', filename=event.registration_qr) }}" alt="QR Code" class="h-20 w-20 border border-secondary-200 rounded-lg">
+                                <p class="text-sm text-text-secondary">Students scan the QR to register.</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            {% else %}
+                <div class="p-6 border border-dashed border-secondary-300 rounded-lg text-center text-text-secondary">
+                    No event has been published yet. Use the event manager to share details with students.
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="bg-surface border border-secondary-200 rounded-lg shadow-custom-md p-6">
+            <h3 class="text-xl font-semibold text-text-primary mb-4">Recent Certificate Jobs</h3>
+            <div class="space-y-4">
+                {% for job in recent_jobs %}
+                    <div class="border border-secondary-100 rounded-lg p-3">
+                        <p class="text-sm font-medium text-text-primary">{{ job.template }} · {{ job.font }}</p>
+                        <p class="text-xs text-text-secondary">{{ job.count }} documents · {{ job.created_at.strftime("%d %b %Y %H:%M") }}</p>
+                        <p class="text-xs text-text-secondary mt-1 capitalize">By {{ job.created_by or 'Unknown' }}</p>
+                    </div>
+                {% else %}
+                    <p class="text-text-secondary text-sm">No jobs yet. Generate your first batch!</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+

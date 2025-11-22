@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Merito{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    {% block head_scripts %}{% endblock %}
+</head>
+<body class="bg-background min-h-screen flex flex-col">
+    <header class="bg-surface border-b border-secondary-200 shadow-custom-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+            <a href="{{ url_for('dashboard') if current_user else url_for('home') }}" class="flex items-center space-x-3">
+                <div class="h-10 w-10 rounded-full bg-primary flex items-center justify-center text-white font-bold text-lg">M</div>
+                <div>
+                    <h1 class="text-xl font-semibold text-text-primary">Merito</h1>
+                    <p class="text-xs text-text-secondary">Event & Certificate Management</p>
+                </div>
+            </a>
+            <nav class="flex items-center space-x-4 text-sm">
+                {% if current_user %}
+                    <a href="{{ url_for('dashboard') }}" class="text-text-secondary hover:text-primary transition-fast">Dashboard</a>
+                    <a href="{{ url_for('manage_events') }}" class="text-text-secondary hover:text-primary transition-fast">Events</a>
+                    <a href="{{ url_for('certificates') }}" class="text-text-secondary hover:text-primary transition-fast">Certificates</a>
+                    {% if current_user.role == 'admin' %}
+                        <a href="{{ url_for('winner_certificates') }}" class="text-text-secondary hover:text-primary transition-fast">Winners</a>
+                    {% endif %}
+                    <div class="flex items-center space-x-3 pl-4 border-l border-secondary-200">
+                        <div class="text-right">
+                            <p class="text-sm font-medium text-text-primary">{{ current_user.name }}</p>
+                            <p class="text-xs text-text-secondary capitalize">{{ current_user.role }}</p>
+                        </div>
+                        <a href="{{ url_for('logout') }}" class="btn-secondary py-1 px-3">Logout</a>
+                    </div>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="btn-secondary py-1 px-3">Sign In</a>
+                    <a href="{{ url_for('register') }}" class="btn-primary py-1 px-3">Create Account</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="space-y-3 mb-6">
+                        {% for category, message in messages %}
+                            <div class="p-4 rounded-lg border 
+                                {% if category == 'success' %}bg-success-50 border-success text-success{% endif %}
+                                {% if category == 'danger' %}bg-error-50 border-error text-error{% endif %}
+                                {% if category == 'warning' %}bg-warning-50 border-warning text-warning{% endif %}
+                                {% if category == 'info' %}bg-accent-50 border-accent text-accent{% endif %}
+                            ">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="bg-surface border-t border-secondary-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-text-secondary text-sm">
+            <p>&copy; {{ now().year }} Merito. All rights reserved.</p>
+            <p class="mt-1">Crafted for seamless event management and certificate generation.</p>
+        </div>
+    </footer>
+
+    {% block body_scripts %}{% endblock %}
+</body>
+</html>
+
+

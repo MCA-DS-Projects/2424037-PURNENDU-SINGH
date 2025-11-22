@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard · Merito{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+    <div class="bg-surface border border-secondary-200 rounded-lg shadow-custom-md p-6">
+        <h2 class="text-3xl font-semibold text-text-primary">Welcome, {{ current_user.name }}</h2>
+        <p class="text-text-secondary mt-2">Stay updated with the latest event and download your certificates as they arrive.</p>
+    </div>
+
+    <div class="bg-surface border border-secondary-200 rounded-lg shadow-custom-lg p-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <h3 class="text-2xl font-semibold text-text-primary">Current Event</h3>
+                <p class="text-text-secondary text-sm">Published by the coordinators</p>
+            </div>
+            <a href="{{ url_for('manage_events') }}" class="text-primary text-sm font-medium">View details</a>
+        </div>
+        {% if event %}
+            <div class="mt-6 space-y-3">
+                <h4 class="text-xl font-semibold text-text-primary">{{ event.title }}</h4>
+                <p class="text-text-secondary">{{ event.description }}</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                    <div class="p-4 border border-secondary-200 rounded-lg">
+                        <p class="text-xs text-text-secondary uppercase tracking-wide">Date</p>
+                        <p class="text-lg font-medium text-text-primary">{{ event.date }}</p>
+                    </div>
+                    <div class="p-4 border border-secondary-200 rounded-lg">
+                        <p class="text-xs text-text-secondary uppercase tracking-wide">Time</p>
+                        <p class="text-lg font-medium text-text-primary">{{ event.time }}</p>
+                    </div>
+                    <div class="p-4 border border-secondary-200 rounded-lg">
+                        <p class="text-xs text-text-secondary uppercase tracking-wide">Venue</p>
+                        <p class="text-lg font-medium text-text-primary">{{ event.location }}</p>
+                    </div>
+                </div>
+                <div class="mt-6 flex flex-wrap items-center gap-6">
+                    <a href="{{ event.registration_link }}" target="_blank" class="btn-primary">
+                        <i class="fas fa-paper-plane mr-2"></i>
+                        Register Now
+                    </a>
+                    {% if event.registration_qr %}
+                        <div class="flex items-center space-x-3">
+                            <img src="{{ url_for('static', filename=event.registration_qr) }}" alt="Registration QR" class="h-28 w-28 rounded-lg border border-secondary-200">
+                            <p class="text-sm text-text-secondary max-w-xs">
+                                Scan this QR code to fill out the registration form instantly.
+                            </p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        {% else %}
+            <div class="mt-6 p-6 border border-dashed border-secondary-300 rounded-lg text-center text-text-secondary">
+                Your coordinators have not published the next event yet. Check back soon!
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="bg-surface border border-secondary-200 rounded-lg shadow-custom-md p-6">
+        <h3 class="text-xl font-semibold text-text-primary mb-2">Need help?</h3>
+        <p class="text-text-secondary mb-4">
+            Reach out to your event coordinator or email support@merito.app for assistance with registrations and certificates.
+        </p>
+        <div class="flex flex-wrap gap-3">
+            <a href="mailto:support@merito.app" class="btn-secondary">
+                <i class="fas fa-envelope mr-2"></i>Email Support
+            </a>
+            <a href="{{ url_for('login') }}" class="btn-secondary">
+                <i class="fas fa-file-alt mr-2"></i>Certificate Portal
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
